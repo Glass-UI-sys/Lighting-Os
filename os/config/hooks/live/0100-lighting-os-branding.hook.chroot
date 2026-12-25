@@ -1,0 +1,61 @@
+#!/bin/bash
+# Apply Lighting OS Plymouth, Calamares branding, and desktop integration inside the live chroot.
+set -eu
+
+THEME_NAME="lighting-os"
+THEME_FILE="/usr/share/plymouth/themes/${THEME_NAME}/${THEME_NAME}.plymouth"
+
+chmod 0755 /usr/local/bin/lighting-os-welcome || true
+chmod 0755 /usr/local/bin/lighting-os-install-icon || true
+chmod 0755 /usr/local/bin/lighting-os-launch-installer || true
+
+if [ -f "${THEME_FILE}" ]; then
+    mkdir -p /etc/plymouth
+    cat > /etc/plymouth/plymouthd.conf <<'EOF'
+[Daemon]
+Theme=lighting-os
+ShowDelay=0
+EOF
+
+    if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+        plymouth-set-default-theme "${THEME_NAME}" || true
+    fi
+
+    if command -v update-alternatives >/dev/null 2>&1; then
+        update-alternatives --install \
+            /usr/share/plymouth/themes/default.plymouth \
+            default.plymouth \
+            "${THEME_FILE}" \
+            200 || true
+        update-alternatives --set default.plymouth "${THEME_FILE}" || true
+    fi
+
+    # Initramfs regeneration can fail or be skipped in some live-build chroots.
+    if command -v update-initramfs >/dev/null 2>&1; then
+        update-initramfs -u -k all || true
+    fi
+fi
+
+if [ -f /etc/calamares/settings.conf ]; then
+    sed -i 's/^branding: debian$/branding: lighting-os/' /etc/calamares/settings.conf || true
+fi
+
+if [ -f /usr/share/applications/calamares-install-debian.desktop ]; then
+    # Keep Debian's wrapper, but present Lighting OS branding in menus.
+    sed -i \
+        -e 's/^Name=.*/Name=Install Lighting OS/' \
+        -e 's/^GenericName=.*/GenericName=Lighting OS Installer/' \
+        -e 's/^Comment=.*/Comment=Install Lighting OS from the live session/' \
+        -e 's/^Icon=.*/Icon=install-lighting-os/' \
+        /usr/share/applications/calamares-install-debian.desktop || true
+fi
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database /usr/share/applications || true
+fi
+
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+fi
+
+exit 0

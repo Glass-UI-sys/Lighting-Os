@@ -1,0 +1,74 @@
+# Lighting OS Plymouth theme: dark navy field, original emblem, indeterminate aurora bar.
+
+Window.SetBackgroundTopColor(0.024, 0.075, 0.161);
+Window.SetBackgroundBottomColor(0.039, 0.125, 0.267);
+
+logo.image = Image("logo.png");
+logo.sprite = Sprite();
+logo.sprite.SetImage(logo.image);
+logo.sprite.SetX(Window.GetX() + Window.GetWidth() / 2 - logo.image.GetWidth() / 2);
+logo.sprite.SetY(Window.GetY() + Window.GetHeight() / 2 - logo.image.GetHeight() / 2 - 36);
+logo.sprite.SetZ(20);
+logo.opacity = 0.0;
+
+title = Image.Text("Lighting OS", 0.92, 0.95, 0.99, 1, "Sans Bold 22");
+title.sprite = Sprite();
+title.sprite.SetImage(title);
+title.sprite.SetX(Window.GetX() + Window.GetWidth() / 2 - title.GetWidth() / 2);
+title.sprite.SetY(logo.sprite.GetY() + logo.image.GetHeight() + 18);
+title.sprite.SetZ(20);
+
+subtitle = Image.Text("Starting the live desktop", 0.62, 0.77, 0.90, 1, "Sans 12");
+subtitle.sprite = Sprite();
+subtitle.sprite.SetImage(subtitle);
+subtitle.sprite.SetX(Window.GetX() + Window.GetWidth() / 2 - subtitle.GetWidth() / 2);
+subtitle.sprite.SetY(title.sprite.GetY() + title.GetHeight() + 8);
+subtitle.sprite.SetZ(20);
+
+track.image = Image("progress-track.png");
+track.sprite = Sprite();
+track.sprite.SetImage(track.image);
+track.x = Window.GetX() + Window.GetWidth() / 2 - track.image.GetWidth() / 2;
+track.y = subtitle.sprite.GetY() + subtitle.GetHeight() + 28;
+track.sprite.SetX(track.x);
+track.sprite.SetY(track.y);
+track.sprite.SetZ(20);
+
+glow.image = Image("progress-glow.png");
+glow.sprite = Sprite();
+glow.sprite.SetImage(glow.image);
+glow.sprite.SetZ(21);
+glow.offset = -glow.image.GetWidth();
+
+fun refresh_callback()
+{
+    if (logo.opacity < 1.0)
+    {
+        logo.opacity = logo.opacity + 0.045;
+        if (logo.opacity > 1.0)
+            logo.opacity = 1.0;
+        logo.sprite.SetOpacity(logo.opacity);
+        title.sprite.SetOpacity(logo.opacity);
+        subtitle.sprite.SetOpacity(logo.opacity);
+        track.sprite.SetOpacity(logo.opacity);
+    }
+
+    glow.offset = glow.offset + 5;
+    if (glow.offset > track.image.GetWidth())
+        glow.offset = -glow.image.GetWidth();
+
+    glow.sprite.SetX(track.x + glow.offset);
+    glow.sprite.SetY(track.y);
+    glow.sprite.SetOpacity(logo.opacity);
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+
+fun message_callback(text)
+{
+    subtitle = Image.Text(text, 0.62, 0.77, 0.90, 1, "Sans 12");
+    subtitle.sprite.SetImage(subtitle);
+    subtitle.sprite.SetX(Window.GetX() + Window.GetWidth() / 2 - subtitle.GetWidth() / 2);
+}
+
+Plymouth.SetMessageFunction(message_callback);

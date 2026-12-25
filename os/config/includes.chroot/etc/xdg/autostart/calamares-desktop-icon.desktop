@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Add Lighting OS Install Desktop Icon
+Exec=lighting-os-install-icon
+StartupNotify=false
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=1

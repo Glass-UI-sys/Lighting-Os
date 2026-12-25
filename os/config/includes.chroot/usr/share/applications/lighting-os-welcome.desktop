@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Welcome to Lighting OS
+GenericName=Welcome
+Comment=Set up network, display, appearance, apps, and installation
+Exec=lighting-os-welcome
+Icon=lighting-os
+Terminal=false
+Categories=Settings;
+Keywords=welcome;setup;lighting;
+StartupNotify=true
+StartupWMClass=lighting-os-welcome

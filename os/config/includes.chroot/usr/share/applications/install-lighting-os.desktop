@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install Lighting OS
+GenericName=Lighting OS Installer
+Comment=Install Lighting OS from the live session using Calamares
+Exec=lighting-os-launch-installer
+Icon=install-lighting-os
+Terminal=false
+Categories=Qt;System;
+Keywords=install;calamares;lighting;
+StartupNotify=true
+StartupWMClass=calamares

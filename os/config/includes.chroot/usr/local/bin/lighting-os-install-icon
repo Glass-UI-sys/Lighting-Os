@@ -1,0 +1,23 @@
+#!/bin/sh
+# Place an Install Lighting OS launcher on the live desktop.
+set -eu
+
+if [ ! -e /run/live/medium ] && ! grep -q 'boot=live' /proc/cmdline 2>/dev/null; then
+    exit 0
+fi
+
+DESKTOP="$(xdg-user-dir DESKTOP 2>/dev/null || true)"
+if [ -z "${DESKTOP}" ]; then
+    DESKTOP="${HOME}/Desktop"
+fi
+mkdir -p "${DESKTOP}"
+
+SRC="/usr/share/applications/install-lighting-os.desktop"
+DEST="${DESKTOP}/install-lighting-os.desktop"
+if [ -f "${SRC}" ]; then
+    cp "${SRC}" "${DEST}"
+    chmod +x "${DEST}"
+fi
+
+# Hide Debian's stock live-installer desktop file if it was copied earlier.
+rm -f "${DESKTOP}/calamares-install-debian.desktop"

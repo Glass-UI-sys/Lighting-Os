@@ -11,6 +11,7 @@ The first desktop uses Debian 13 "trixie" and KDE Plasma 6. The default session 
 - Original blue "Lighting Aurora" wallpaper.
 - Dark navy surfaces, blue accent color and Inter typography.
 - Dolphin file manager, Firefox ESR, Discover software center, Settings and core KDE utilities.
+- First-boot Welcome app (`lighting-os-welcome`) with quick-setup cards.
 
 This is an original KDE-based desktop—not Microsoft's Windows shell, Windows kernel, branding, or proprietary components. Debian 13 provides Plasma 6.3.6. [Debian release notes](https://www.debian.org/releases/trixie/release-notes/whats-new.html) describe the Plasma 6 transition.
 
@@ -19,7 +20,8 @@ This is an original KDE-based desktop—not Microsoft's Windows shell, Windows k
 - Debian 13 (trixie), stable.
 - amd64 (64-bit Intel/AMD PCs).
 - KDE Plasma desktop and SDDM login manager.
-- Calamares and Debian installer settings as an experimental installer foundation.
+- Plymouth boot splash with the original `lighting-os` theme.
+- Calamares with Lighting OS branding as an experimental installer foundation.
 - Debian firmware packages for broader hardware support.
 
 ## Local build
@@ -28,25 +30,17 @@ Run on a Debian 13 build machine with root privileges and the `live-build` packa
 
 ```sh
 cd os
-lb config \
-  --distribution trixie \
-  --architectures amd64 \
-  --binary-images iso-hybrid \
-  --archive-areas "main contrib non-free-firmware" \
-  --firmware-binary true \
-  --firmware-chroot true \
-  --debian-installer false \
-  --image-name lighting-os-dev
+lb config
 lb build
 ```
 
-The GitHub Actions workflow performs this build, verifies the ISO's boot catalogue, and uploads the ISO with a SHA-256 checksum as a temporary artifact.
+`auto/config` sets the Debian 13 live-build options, including `quiet splash` for the branded boot path. The GitHub Actions workflow performs this build, verifies the ISO's boot catalogue, and uploads the ISO with a SHA-256 checksum as a temporary artifact.
 
 ## Prototype limits and safe testing
 
 - This is a development image, not a finished, supported, or production-ready operating system.
 - The desktop configuration is a first-pass Plasma layout. It must be boot-tested; some Plasma defaults may vary by display, hardware, and session.
-- The Debian Calamares settings are only an installer foundation. Lighting OS-specific installer branding, partitioning safeguards, install testing, and recovery are still required.
+- The branded Calamares installer is still experimental. Partitioning safeguards, install testing, and recovery are still required.
 - Secure Boot, graphics drivers, Wi-Fi, suspend/resume, audio, touchpads, updates, encryption, accessibility, and hardware compatibility need testing.
 - Boot the ISO in a virtual machine first. Do not install this prototype over an existing operating system or onto a drive containing personal files.
 
@@ -54,6 +48,6 @@ The GitHub Actions workflow performs this build, verifies the ISO's boot catalog
 
 1. Produce the ISO and boot it in a disposable virtual machine.
 2. Refine the native desktop layout and first-run experience.
-3. Brand and test the installer, with careful disk-selection safeguards.
+3. Continue installer testing, with careful disk-selection safeguards.
 4. Test UEFI/BIOS boot, hardware support, upgrades, and recovery.
 5. Publish a signed, versioned release only after repeatable testing.

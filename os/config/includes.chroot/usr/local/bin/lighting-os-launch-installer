@@ -1,0 +1,29 @@
+#!/bin/sh
+# Launch the Lighting OS installer only from a live session.
+set -eu
+
+live=0
+if [ -e /run/live/medium ] || [ -e /lib/live/mount/medium ]; then
+    live=1
+fi
+if grep -q 'boot=live' /proc/cmdline 2>/dev/null; then
+    live=1
+fi
+
+if [ "${live}" -ne 1 ]; then
+    if command -v kdialog >/dev/null 2>&1; then
+        kdialog --sorry "The Lighting OS installer is available from the live session only."
+    fi
+    exit 1
+fi
+
+if command -v calamares-install-debian >/dev/null 2>&1; then
+    exec calamares-install-debian
+fi
+
+if command -v calamares >/dev/null 2>&1; then
+    exec calamares
+fi
+
+echo "Calamares is not installed." >&2
+exit 1

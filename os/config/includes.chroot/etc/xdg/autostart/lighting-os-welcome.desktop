@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Lighting OS Welcome
+Comment=Show the Lighting OS welcome guide on first boot
+Exec=lighting-os-welcome --autostart
+Icon=lighting-os
+Terminal=false
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2
+X-GNOME-Autostart-enabled=true

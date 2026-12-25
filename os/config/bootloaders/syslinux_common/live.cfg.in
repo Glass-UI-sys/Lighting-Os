@@ -1,0 +1,12 @@
+label live-@FLAVOUR@
+	menu label ^Lighting OS Live (@FLAVOUR@)
+	menu default
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE@
+
+label live-@FLAVOUR@-failsafe
+	menu label Lighting OS Live (@FLAVOUR@ safe graphics / recovery)
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE_FAILSAFE@

@@ -76,7 +76,7 @@ The GitHub Actions workflow **Build Lighting OS for Windows** also creates a dow
 
 ## Native PC operating system (experimental)
 
-A separate native edition is now being developed to boot directly on compatible 64-bit PCs, rather than run as an app inside Windows. It uses Debian 13 and KDE Plasma 6 with an original Lighting OS look: a centered launcher and app taskbar, system tray and clock, custom blue wallpaper, and Inter typography.
+A separate native edition is now being developed to boot directly on compatible 64-bit PCs, rather than run as an app inside Windows. It uses Debian 13 and KDE Plasma 6 with an original Lighting OS look: a branded boot splash, first-boot Welcome app, centered launcher and app taskbar, system tray and clock, custom blue wallpaper, and Inter typography.
 
 This is an experimental prototype, not a Windows 11 replacement or a production-ready operating system. Start with a virtual machine; do not install it over an existing operating system or onto a drive containing personal files. See [NATIVE-OS.md](NATIVE-OS.md) and [os/README.md](os/README.md) for details.
 

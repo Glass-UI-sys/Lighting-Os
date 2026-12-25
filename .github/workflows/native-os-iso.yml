@@ -12,6 +12,7 @@ on:
   pull_request:
     branches:
       - main
+      - lighting-os-native-iso
     paths:
       - "os/**"
       - ".github/workflows/native-os-iso.yml"
@@ -52,17 +53,7 @@ jobs:
       - name: Configure Lighting OS live image
         working-directory: os
         run: |
-          lb config \
-            --distribution trixie \
-            --architectures amd64 \
-            --binary-images iso-hybrid \
-            --archive-areas "main contrib non-free-firmware" \
-            --firmware-binary true \
-            --firmware-chroot true \
-            --debian-installer false \
-            --image-name lighting-os-dev \
-            --iso-application "Lighting OS" \
-            --iso-publisher "Lighting OS Project"
+          lb config
 
       - name: Build ISO
         working-directory: os
