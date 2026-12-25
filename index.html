@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b1020">
   <meta name="description" content="Lighting OS — a responsive workspace available on the web and Windows desktop.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:* http://[::1]:*; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236ce5d3'/><text x='16' y='22' text-anchor='middle' font-size='18' font-family='Segoe UI,sans-serif' font-weight='700' fill='%23101323'>L</text></svg>">
   <title>Lighting OS</title>
   <style>
@@ -270,8 +270,9 @@
     .field, .app-toolbar input, .app-toolbar select, .chat-composer textarea, .settings-panel input, .settings-panel select{
       background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px
     }
-    .settings-panel{padding:12px;border-bottom:1px solid var(--line);display:none;gap:10px;flex-direction:column;background:rgba(255,255,255,.03)}
+    .settings-panel{padding:12px;border-bottom:1px solid var(--line);display:none;gap:10px;flex-direction:column;background:rgba(255,255,255,.03);max-height:42%;overflow:auto}
     .settings-panel.open{display:flex}
+    .chat-layout,.chat-main,.gh-panel{min-height:0}
     .settings-panel label{display:flex;flex-direction:column;gap:6px;font-size:12px}
     .settings-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
     .chat-layout{display:grid;grid-template-columns:168px 1fr;flex:1;min-height:0}
@@ -409,8 +410,8 @@
     {id:'notes', title:'Notes', icon:'✎', w:540, h:460, keywords:'notes'},
     {id:'calculator', title:'Calculator', icon:'＋', w:320, h:470, keywords:'math'},
     {id:'clock', title:'Clock', icon:'◷', w:400, h:300, keywords:'time'},
-    {id:'chatgpt', title:'ChatGPT', icon:'✦', w:780, h:600, keywords:'ai assistant openai chat'},
-    {id:'github', title:'GitHub', icon:'◉', w:880, h:640, keywords:'git repo pull requests issues code'},
+    {id:'chatgpt', title:'ChatGPT', icon:'✦', w:820, h:680, keywords:'ai assistant openai chat'},
+    {id:'github', title:'GitHub', icon:'◉', w:900, h:660, keywords:'git repo pull requests issues code'},
     {id:'settings', title:'Settings', icon:'⚙', w:500, h:420, keywords:'theme'},
     {id:'security', title:'Security Center', icon:'◇', w:540, h:460, keywords:'security'},
     {id:'about', title:'About Lighting OS', icon:'✧', w:520, h:460, keywords:'about'}
@@ -632,8 +633,16 @@
     const attempts = tries || 3;
     let lastError;
     for (let i = 0; i < attempts; i += 1) {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 12000);
+      const upstream = options && options.signal;
+      const onAbort = () => controller.abort();
+      if (upstream) {
+        if (upstream.aborted) controller.abort();
+        else upstream.addEventListener('abort', onAbort, {once:true});
+      }
       try {
-        const response = await fetch(url, options);
+        const response = await fetch(url, Object.assign({}, options, {signal: controller.signal}));
         if ([502, 503, 504].includes(response.status) && i < attempts - 1) {
           await sleep(350 * (i + 1));
           continue;
@@ -641,8 +650,12 @@
         return response;
       } catch (error) {
         lastError = error;
-        if (options && options.signal && options.signal.aborted) throw error;
+        if (upstream && upstream.aborted) throw error;
+        if (error && error.name === 'AbortError') lastError = new Error('The request timed out. Try again.');
         if (i < attempts - 1) await sleep(350 * (i + 1));
+      } finally {
+        window.clearTimeout(timer);
+        if (upstream) upstream.removeEventListener('abort', onAbort);
       }
     }
     throw lastError || new Error('Network error');
@@ -716,7 +729,7 @@
     const value = String(raw || DEFAULT_CHAT_BASE).trim().replace(/\/+$/, '').replace(/\/chat\/completions$/i, '');
     let parsed;
     try { parsed = new URL(value); } catch(_) { throw new Error('Enter a valid Base URL, such as https://api.openai.com/v1 or http://localhost:11434/v1.'); }
-    const local = ['localhost', '127.0.0.1', '[::1]'].includes(parsed.hostname);
+    const local = ['localhost', '127.0.0.1'].includes(parsed.hostname);
     if (parsed.protocol === 'https:' || (parsed.protocol === 'http:' && local)) return value;
     throw new Error('Use an https:// Base URL, or http://localhost / http://127.0.0.1 for a local model server.');
   }
@@ -1003,17 +1016,8 @@
       const repoPath = '/repos/' + encodeURIComponent(query.owner) + '/' + encodeURIComponent(query.repo);
       if (win.gh.tab === 'overview') {
         const repo = await ghJson(repoPath, win);
-        let readmeHtml = '<p class="small">No README preview available.</p>';
-        try {
-          const readme = await ghJson(repoPath + '/readme', win);
-          readmeHtml = formatMarkdown(readme.encoding === 'base64' ? b64ToUtf8(readme.content) : (readme.content || ''));
-        } catch(_) {
-          try {
-            const file = await ghJson(repoPath + '/contents/README.md', win);
-            readmeHtml = formatMarkdown(file.encoding === 'base64' ? b64ToUtf8(file.content) : (file.content || ''));
-          } catch(__) {}
-        }
-        win.el.querySelector('[data-gh-panel]').innerHTML = `
+        const panel = win.el.querySelector('[data-gh-panel]');
+        panel.innerHTML = `
           <div class="repo-head">${repo.owner && repo.owner.avatar_url ? `<img src="${escapeHtml(repo.owner.avatar_url)}" alt="">` : ''}<div>
             <h3 style="margin:0"><a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(repo.full_name)}</a></h3>
             <p class="small">${escapeHtml(repo.description || 'No description provided.')}</p>
@@ -1026,7 +1030,19 @@
             <div class="stat-card"><strong>${escapeHtml(String(repo.watchers_count ?? 0))}</strong><span>Watchers</span></div>
           </div>
           <h3 style="font-size:13px">README</h3>
-          <div class="readme">${readmeHtml}</div>`;
+          <div class="readme" data-gh-readme><p class="small">Loading README…</p></div>`;
+        let readmeHtml = '<p class="small">No README preview available.</p>';
+        try {
+          const file = await ghJson(repoPath + '/contents/README.md', win);
+          readmeHtml = formatMarkdown(file.encoding === 'base64' ? b64ToUtf8(file.content) : (file.content || ''));
+        } catch(_) {
+          try {
+            const readme = await ghJson(repoPath + '/readme', win);
+            readmeHtml = formatMarkdown(readme.encoding === 'base64' ? b64ToUtf8(readme.content) : (readme.content || ''));
+          } catch(__) {}
+        }
+        const readmeEl = win.el.querySelector('[data-gh-readme]');
+        if (readmeEl) readmeEl.innerHTML = readmeHtml;
         return;
       }
       if (win.gh.tab === 'pulls') {
