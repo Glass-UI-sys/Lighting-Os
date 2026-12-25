@@ -1,0 +1,7 @@
+# Lighting OS web preview is the static index.html at the repository root.
+# Desktop, docs, GitHub Actions, and native ISO files must not consume Netlify credits.
+
+[build]
+  publish = "."
+  command = "echo 'Static Lighting OS web preview; no compile step.'"
+  ignore = 'git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- index.html netlify.toml'
