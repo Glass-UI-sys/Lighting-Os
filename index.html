@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b1020">
   <meta name="description" content="Lighting OS — a responsive workspace available on the web and Windows desktop.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:* http://[::1]:*; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236ce5d3'/><text x='16' y='22' text-anchor='middle' font-size='18' font-family='Segoe UI,sans-serif' font-weight='700' fill='%23101323'>L</text></svg>">
   <title>Lighting OS</title>
   <style>
@@ -263,6 +263,75 @@
     .light .notearea,.light .calcdisplay,.light .start-search{background:#f4f6fc;color:#1a2238}
     .light .calcgrid button{background:#eef1f8;color:#1a2238}
     .light .primary{color:#12162a}
+    .win.app-chatgpt .win-body,.win.app-github .win-body{padding:0;overflow:hidden;display:flex;flex-direction:column}
+    .app-shell{display:flex;flex-direction:column;height:100%;min-height:0}
+    .app-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);flex:0 0 auto}
+    .app-toolbar .grow{flex:1;min-width:140px}
+    .field, .app-toolbar input, .app-toolbar select, .chat-composer textarea, .settings-panel input, .settings-panel select{
+      background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px
+    }
+    .settings-panel{padding:12px;border-bottom:1px solid var(--line);display:none;gap:10px;flex-direction:column;background:rgba(255,255,255,.03)}
+    .settings-panel.open{display:flex}
+    .settings-panel label{display:flex;flex-direction:column;gap:6px;font-size:12px}
+    .settings-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .chat-layout{display:grid;grid-template-columns:168px 1fr;flex:1;min-height:0}
+    .chat-history{border-right:1px solid var(--line);overflow:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
+    .chat-history button{border:0;background:transparent;color:var(--text);text-align:left;border-radius:8px;padding:8px;font-size:12px}
+    .chat-history button:hover,.chat-history button.active{background:rgba(142,162,255,.16)}
+    .chat-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+    .chat-log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+    .chat-empty{margin:auto;text-align:center;max-width:360px;color:var(--muted);font-size:13px;line-height:1.55}
+    .chat-msg{max-width:min(680px,94%);display:flex;flex-direction:column;gap:4px}
+    .chat-msg.user{align-self:flex-end}
+    .chat-msg.assistant,.chat-msg.system{align-self:flex-start}
+    .chat-role{font-size:11px;color:var(--muted);padding:0 4px}
+    .chat-bubble{border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.55;font-size:13px;background:rgba(255,255,255,.04);overflow-wrap:anywhere}
+    .chat-msg.user .chat-bubble{background:rgba(142,162,255,.18)}
+    .chat-bubble p{margin:0 0 8px}
+    .chat-bubble p:last-child{margin:0}
+    .chat-bubble a{color:var(--mint)}
+    .codeblock{position:relative;margin:8px 0;background:var(--field);border:1px solid var(--line);border-radius:8px}
+    .codeblock pre{margin:0;padding:28px 12px 10px;font-size:12px;overflow:auto;white-space:pre-wrap}
+    .copy-btn{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);border-radius:6px;padding:3px 7px;font-size:11px}
+    .chat-composer{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:flex-end}
+    .chat-composer textarea{flex:1;min-height:44px;max-height:120px;resize:none;line-height:1.45}
+    .status-line{padding:0 12px 8px;min-height:18px}
+    .error-banner{margin:8px 12px 0;border:1px solid rgba(255,123,138,.35);background:rgba(255,123,138,.1);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.5}
+    .typing{display:inline-flex;gap:4px;align-items:center}
+    .typing i{width:6px;height:6px;border-radius:50%;background:var(--mint);opacity:.4;animation:blink 1s infinite}
+    .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+    @keyframes blink{50%{opacity:1}}
+    .gh-tabs{display:flex;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);overflow:auto;flex:0 0 auto}
+    .gh-tab{border:0;background:transparent;color:var(--muted);border-radius:8px;padding:7px 10px;font-size:12px;white-space:nowrap}
+    .gh-tab[aria-selected="true"]{background:rgba(142,162,255,.18);color:var(--text)}
+    .gh-panel{flex:1;overflow:auto;padding:14px;min-height:0}
+    .stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+    .stat-card{border:1px solid var(--line);border-radius:10px;padding:10px;background:rgba(255,255,255,.04)}
+    .stat-card strong{display:block;font-size:16px}
+    .stat-card span{color:var(--muted);font-size:11px}
+    .gh-list{display:flex;flex-direction:column;gap:8px}
+    .gh-item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.03)}
+    .gh-item a{color:var(--text);text-decoration:none}
+    .gh-item a:hover{color:var(--mint)}
+    .badge{display:inline-block;border-radius:99px;padding:2px 8px;font-size:10px;font-weight:700;letter-spacing:.2px;margin-right:6px}
+    .badge.open{background:rgba(117,214,161,.18);color:var(--good)}
+    .badge.closed{background:rgba(255,123,138,.16);color:var(--danger)}
+    .badge.merged{background:rgba(142,162,255,.2);color:var(--accent)}
+    .readme{border:1px solid var(--line);border-radius:10px;padding:12px;background:rgba(255,255,255,.03);font-size:13px;line-height:1.55}
+    .readme h1,.readme h2,.readme h3{margin:12px 0 6px;font-size:15px}
+    .readme pre{background:var(--field);border-radius:8px;padding:10px;overflow:auto}
+    .file-row{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;background:transparent;color:var(--text);padding:8px;border-radius:8px;text-align:left}
+    .file-row:hover{background:rgba(255,255,255,.06)}
+    .crumbs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+    .repo-head{display:flex;gap:12px;align-items:flex-start}
+    .repo-head img{width:42px;height:42px;border-radius:10px;background:var(--field)}
+    .light .chat-bubble,.light .stat-card,.light .gh-item,.light .readme,.light .settings-panel{background:rgba(20,30,60,.04)}
+    .light .copy-btn,.light .file-row:hover{background:rgba(20,30,60,.05)}
+    @media (max-width:760px){
+      .chat-layout{grid-template-columns:1fr}
+      .chat-history{display:none}
+      .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
     @media (max-width:760px){
       :root{--taskbar-h:58px}
       .desk-icons{flex-direction:row;flex-wrap:wrap;width:calc(100% - 20px);max-height:none}
@@ -301,7 +370,7 @@
       <div class="start-label">Pinned</div>
       <div class="start-apps" id="startApps"></div>
       <div class="start-foot">
-        <span>Lighting OS V1.2 · Preview</span>
+        <span>Lighting OS V1.3 · Preview</span>
         <button class="secondary" type="button" data-open="about">About</button>
       </div>
     </div>
@@ -313,7 +382,7 @@
         <button class="qs-tile" type="button" data-open="security"><strong>Security</strong><span>Demo boundaries</span></button>
         <button class="qs-tile" type="button" data-open="clock"><strong>Clock</strong><span>Local time</span></button>
       </div>
-      <p class="qs-note">These controls stay on this device. Lighting OS does not connect to networks, accounts, or system settings on your computer.</p>
+      <p class="qs-note">Theme and notes stay on this device. ChatGPT and GitHub connect only when you use those apps. API keys and tokens stay in this browser.</p>
     </div>
     <footer class="taskbar" aria-label="Taskbar">
       <div class="task-left"></div>
@@ -337,12 +406,14 @@
   <script>
   'use strict';
   const APPS = [
-    {id:'notes', title:'Notes', icon:'✎', w:540, h:460},
-    {id:'calculator', title:'Calculator', icon:'＋', w:320, h:470},
-    {id:'clock', title:'Clock', icon:'◷', w:400, h:300},
-    {id:'settings', title:'Settings', icon:'⚙', w:500, h:360},
-    {id:'security', title:'Security Center', icon:'◇', w:540, h:460},
-    {id:'about', title:'About Lighting OS', icon:'✧', w:520, h:460}
+    {id:'notes', title:'Notes', icon:'✎', w:540, h:460, keywords:'notes'},
+    {id:'calculator', title:'Calculator', icon:'＋', w:320, h:470, keywords:'math'},
+    {id:'clock', title:'Clock', icon:'◷', w:400, h:300, keywords:'time'},
+    {id:'chatgpt', title:'ChatGPT', icon:'✦', w:780, h:600, keywords:'ai assistant openai chat'},
+    {id:'github', title:'GitHub', icon:'◉', w:880, h:640, keywords:'git repo pull requests issues code'},
+    {id:'settings', title:'Settings', icon:'⚙', w:500, h:420, keywords:'theme'},
+    {id:'security', title:'Security Center', icon:'◇', w:540, h:460, keywords:'security'},
+    {id:'about', title:'About Lighting OS', icon:'✧', w:520, h:460, keywords:'about'}
   ];
   const SNAP_LAYOUTS = [
     {id:'half', areas:'1fr 1fr', zones:[{x:0,y:0,w:.5,h:1,label:'Left half'},{x:.5,y:0,w:.5,h:1,label:'Right half'}]},
@@ -354,6 +425,14 @@
   ];
   const notesKey = 'lighting-os-v1-notes';
   const themeKey = 'lighting-os-v1-theme';
+  const chatKey = 'lighting-os-chatgpt-key';
+  const chatBaseKey = 'lighting-os-chatgpt-base';
+  const chatModelKey = 'lighting-os-chatgpt-model';
+  const chatStoreKey = 'lighting-os-chatgpt-chats';
+  const ghPatKey = 'lighting-os-github-pat';
+  const ghRepoKey = 'lighting-os-github-repo';
+  const DEFAULT_CHAT_BASE = 'https://api.openai.com/v1';
+  const DEFAULT_GH_REPO = 'Glass-UI-sys/Lighting-Os';
   const desktop = document.getElementById('desktop');
   const windowsEl = document.getElementById('windows');
   const snapPreview = document.getElementById('snapPreview');
@@ -402,7 +481,7 @@
     const desk = document.getElementById('deskIcons');
     const start = document.getElementById('startApps');
     desk.innerHTML = APPS.map(app => `<button class="desk-icon" type="button" data-open="${app.id}"><span class="glyph" aria-hidden="true">${app.icon}</span><span>${app.title}</span></button>`).join('');
-    start.innerHTML = APPS.map(app => `<button class="start-app" type="button" data-open="${app.id}" data-title="${app.title.toLowerCase()}"><span class="glyph" aria-hidden="true">${app.icon}</span><span>${app.title}</span></button>`).join('');
+    start.innerHTML = APPS.map(app => `<button class="start-app" type="button" data-open="${app.id}" data-title="${(app.title + ' ' + (app.keywords || '')).toLowerCase()}"><span class="glyph" aria-hidden="true">${app.icon}</span><span>${app.title}</span></button>`).join('');
   }
   renderLaunchers();
 
@@ -533,6 +612,509 @@
     }
   }
 
+  function escapeHtml(value){
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+  function safeUrl(url){
+    try {
+      const parsed = new URL(url, 'https://github.com');
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '';
+    } catch(_) { return ''; }
+  }
+  function b64ToUtf8(b64){
+    const clean = String(b64 || '').replace(/\s/g, '');
+    const bin = atob(clean);
+    const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+  function sleep(ms){ return new Promise(resolve => window.setTimeout(resolve, ms)); }
+  async function fetchWithRetry(url, options, tries){
+    const attempts = tries || 3;
+    let lastError;
+    for (let i = 0; i < attempts; i += 1) {
+      try {
+        const response = await fetch(url, options);
+        if ([502, 503, 504].includes(response.status) && i < attempts - 1) {
+          await sleep(350 * (i + 1));
+          continue;
+        }
+        return response;
+      } catch (error) {
+        lastError = error;
+        if (options && options.signal && options.signal.aborted) throw error;
+        if (i < attempts - 1) await sleep(350 * (i + 1));
+      }
+    }
+    throw lastError || new Error('Network error');
+  }
+  function formatInline(text){
+    let html = escapeHtml(text);
+    html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+    html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    html = html.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, label, href) => {
+      const url = safeUrl(href);
+      return url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label}</a>` : label;
+    });
+    return html.replace(/\n/g, '<br>');
+  }
+  function formatRichText(source){
+    const text = String(source || '');
+    const parts = text.split(/```/);
+    return parts.map((part, index) => {
+      if (index % 2 === 1) {
+        const lines = part.replace(/^\w+\n/, '').replace(/\n$/, '');
+        return `<div class="codeblock"><button class="copy-btn" type="button" data-copy="${escapeHtml(lines)}">Copy</button><pre><code>${escapeHtml(lines)}</code></pre></div>`;
+      }
+      return part.split(/\n{2,}/).map(block => block.trim() ? `<p>${formatInline(block)}</p>` : '').join('');
+    }).join('');
+  }
+  function formatMarkdown(source){
+    const lines = String(source || '').replace(/\r\n/g, '\n').split('\n');
+    const out = [];
+    let inCode = false, code = [], list = [];
+    const flushList = () => { if (list.length) { out.push('<ul>' + list.map(item => `<li>${formatInline(item)}</li>`).join('') + '</ul>'); list = []; } };
+    lines.forEach(line => {
+      if (line.startsWith('```')) {
+        flushList();
+        if (inCode) { out.push(`<pre><code>${escapeHtml(code.join('\n'))}</code></pre>`); code = []; inCode = false; }
+        else inCode = true;
+        return;
+      }
+      if (inCode) { code.push(line); return; }
+      if (/^\s*[-*]\s+/.test(line)) { list.push(line.replace(/^\s*[-*]\s+/, '')); return; }
+      flushList();
+      if (!line.trim()) return;
+      if (line.startsWith('### ')) out.push(`<h3>${formatInline(line.slice(4))}</h3>`);
+      else if (line.startsWith('## ')) out.push(`<h2>${formatInline(line.slice(3))}</h2>`);
+      else if (line.startsWith('# ')) out.push(`<h1>${formatInline(line.slice(2))}</h1>`);
+      else if (/^---+$/.test(line.trim())) out.push('<hr>');
+      else out.push(`<p>${formatInline(line)}</p>`);
+    });
+    flushList();
+    if (inCode) out.push(`<pre><code>${escapeHtml(code.join('\n'))}</code></pre>`);
+    return out.join('') || '<p class="small">No README content.</p>';
+  }
+  function bindCopyButtons(root){
+    root.querySelectorAll('[data-copy]').forEach(button => {
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.getAttribute('data-copy') || '');
+          button.textContent = 'Copied';
+          window.setTimeout(() => { button.textContent = 'Copy'; }, 1200);
+        } catch(_) {
+          button.textContent = 'Copy failed';
+        }
+      });
+    });
+  }
+
+  function isOfficialOpenAI(base){
+    try { return new URL(base).hostname === 'api.openai.com'; } catch(_) { return false; }
+  }
+  function normalizeChatBase(raw){
+    const value = String(raw || DEFAULT_CHAT_BASE).trim().replace(/\/+$/, '').replace(/\/chat\/completions$/i, '');
+    let parsed;
+    try { parsed = new URL(value); } catch(_) { throw new Error('Enter a valid Base URL, such as https://api.openai.com/v1 or http://localhost:11434/v1.'); }
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(parsed.hostname);
+    if (parsed.protocol === 'https:' || (parsed.protocol === 'http:' && local)) return value;
+    throw new Error('Use an https:// Base URL, or http://localhost / http://127.0.0.1 for a local model server.');
+  }
+  function chatErrorMessage(error, status, payload){
+    const apiMessage = payload && payload.error && (payload.error.message || payload.error);
+    if (status === 401) return 'The API key was rejected. Check the key, then save it again. ' + (apiMessage ? String(apiMessage) : '');
+    if (status === 429) return 'The API rate limit was reached. Wait a moment and try again.';
+    if (status === 404) return 'The model or endpoint was not found. Check the model name and Base URL.';
+    if (status) return 'The chat request failed (' + status + '). ' + (apiMessage ? String(apiMessage) : 'Try again in a moment.');
+    const text = String(error && error.message || error || '');
+    if (/Failed to fetch|NetworkError|CORS|Load failed/i.test(text)) {
+      return 'The browser could not reach the chat API (network or CORS). If you are using OpenAI from a web page, confirm the key and try again. For a local model, point the Base URL at an OpenAI-compatible server such as http://localhost:11434/v1 and allow this page in that server’s CORS settings.';
+    }
+    return text || 'The chat request failed.';
+  }
+  function loadChats(){
+    try {
+      const parsed = JSON.parse(readStore(chatStoreKey, '[]'));
+      return Array.isArray(parsed) ? parsed.filter(item => item && item.id && Array.isArray(item.messages)) : [];
+    } catch(_) { return []; }
+  }
+  function saveChats(chats){
+    writeStore(chatStoreKey, JSON.stringify(chats.slice(0, 30)));
+  }
+  function freshChat(){
+    return {id:'c' + Date.now() + Math.random().toString(16).slice(2), title:'New chat', messages:[], updatedAt:Date.now()};
+  }
+  function currentChat(win){
+    return win.chat.chats.find(item => item.id === win.chat.currentId) || win.chat.chats[0];
+  }
+  function renderChatApp(win){
+    const body = win.el.querySelector('.win-body');
+    const chat = currentChat(win);
+    const history = body.querySelector('[data-chat-history]');
+    const picker = body.querySelector('[data-chat-picker]');
+    const log = body.querySelector('[data-chat-log]');
+    history.innerHTML = win.chat.chats.map(item => `<button type="button" data-chat-id="${escapeHtml(item.id)}" class="${item.id === chat.id ? 'active' : ''}">${escapeHtml(item.title || 'New chat')}</button>`).join('');
+    picker.innerHTML = win.chat.chats.map(item => `<option value="${escapeHtml(item.id)}"${item.id === chat.id ? ' selected' : ''}>${escapeHtml(item.title || 'New chat')}</option>`).join('');
+    if (!chat.messages.length) {
+      log.innerHTML = '<div class="chat-empty"><strong>ChatGPT</strong><p>Ask a question to start a multi-turn conversation. Your API key stays in this browser and is never committed or sent anywhere except the Base URL you choose.</p></div>';
+    } else {
+      log.innerHTML = chat.messages.filter(msg => msg.role === 'user' || msg.content).map(msg => `<article class="chat-msg ${escapeHtml(msg.role)}"><div class="chat-role">${msg.role === 'user' ? 'You' : 'ChatGPT'}</div><div class="chat-bubble">${formatRichText(msg.content)}</div></article>`).join('');
+      const last = chat.messages[chat.messages.length - 1];
+      if (win.chat.sending && !(last && last.role === 'assistant' && last.content)) {
+        log.insertAdjacentHTML('beforeend', '<article class="chat-msg assistant"><div class="chat-role">ChatGPT</div><div class="chat-bubble"><span class="typing" aria-label="Assistant is responding"><i></i><i></i><i></i></span></div></article>');
+      }
+      bindCopyButtons(log);
+      log.scrollTop = log.scrollHeight;
+    }
+  }
+  function setChatError(win, message){
+    const banner = win.el.querySelector('[data-chat-error]');
+    if (!message) { banner.hidden = true; banner.textContent = ''; return; }
+    banner.hidden = false;
+    banner.textContent = message;
+  }
+  async function sendChat(win){
+    const body = win.el.querySelector('.win-body');
+    const input = body.querySelector('[data-chat-input]');
+    const text = input.value.trim();
+    if (!text || win.chat.sending) return;
+    let base, model, key;
+    try {
+      const modelSelect = body.querySelector('[data-chat-model]');
+      const customModel = body.querySelector('[data-chat-model-custom]');
+      base = normalizeChatBase(body.querySelector('[data-chat-base]').value || readStore(chatBaseKey, DEFAULT_CHAT_BASE));
+      model = (modelSelect.value === 'custom' ? customModel.value : modelSelect.value).trim() || readStore(chatModelKey, 'gpt-4o-mini');
+      key = (body.querySelector('[data-chat-key]').value || readStore(chatKey, '')).trim();
+      if (!model) {
+        setChatError(win, 'Choose a model or enter a custom model name.');
+        return;
+      }
+      writeStore(chatBaseKey, base);
+      writeStore(chatModelKey, model);
+      if (key) writeStore(chatKey, key);
+      if (isOfficialOpenAI(base) && !key) {
+        setChatError(win, 'Add an OpenAI API key in Settings, or switch the Base URL to a local OpenAI-compatible server such as http://localhost:11434/v1.');
+        body.querySelector('[data-chat-settings]').classList.add('open');
+        return;
+      }
+    } catch (error) {
+      setChatError(win, error.message);
+      return;
+    }
+    const chat = currentChat(win);
+    chat.messages.push({role:'user', content:text});
+    if (chat.title === 'New chat') chat.title = text.slice(0, 42);
+    chat.updatedAt = Date.now();
+    input.value = '';
+    win.chat.sending = true;
+    setChatError(win, '');
+    saveChats(win.chat.chats);
+    renderChatApp(win);
+    const assistant = {role:'assistant', content:''};
+    chat.messages.push(assistant);
+    win.abort = new AbortController();
+    try {
+      const headers = {'Content-Type':'application/json'};
+      if (key) headers.Authorization = 'Bearer ' + key;
+      const response = await fetchWithRetry(base + '/chat/completions', {
+        method:'POST',
+        headers,
+        signal: win.abort.signal,
+        body: JSON.stringify({model, stream:true, messages: chat.messages.filter(msg => msg !== assistant).map(msg => ({role:msg.role, content:msg.content}))})
+      }, 2);
+      const type = response.headers.get('content-type') || '';
+      if (!response.ok) {
+        let payload = null;
+        try { payload = await response.json(); } catch(_) { payload = null; }
+        throw Object.assign(new Error(chatErrorMessage(null, response.status, payload)), {handled:true});
+      }
+      if (response.body && !type.includes('application/json')) {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        while (true) {
+          const chunk = await reader.read();
+          if (chunk.done) break;
+          buffer += decoder.decode(chunk.value, {stream:true});
+          const lines = buffer.split('\n');
+          buffer = lines.pop();
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed.startsWith('data:')) continue;
+            const data = trimmed.slice(5).trim();
+            if (!data || data === '[DONE]') continue;
+            try {
+              const json = JSON.parse(data);
+              const delta = json.choices && json.choices[0] && json.choices[0].delta && json.choices[0].delta.content;
+              if (delta) {
+                assistant.content += delta;
+                renderChatApp(win);
+              }
+            } catch(_) {}
+          }
+        }
+      } else {
+        const payload = await response.json();
+        assistant.content = payload.choices && payload.choices[0] && payload.choices[0].message && payload.choices[0].message.content || '';
+      }
+      if (!assistant.content) assistant.content = 'The model returned an empty response.';
+    } catch (error) {
+      chat.messages = chat.messages.filter(msg => msg !== assistant || assistant.content);
+      if (!assistant.content) chat.messages = chat.messages.filter(msg => msg.role !== 'assistant' || msg.content);
+      if (!(error && error.name === 'AbortError')) setChatError(win, error.handled ? error.message : chatErrorMessage(error));
+    } finally {
+      win.chat.sending = false;
+      win.abort = null;
+      chat.updatedAt = Date.now();
+      saveChats(win.chat.chats);
+      renderChatApp(win);
+    }
+  }
+  function bindChatgpt(win){
+    const body = win.el.querySelector('.win-body');
+    let chats = loadChats();
+    if (!chats.length) chats = [freshChat()];
+    win.chat = {chats, currentId: chats[0].id, sending:false};
+    const keyInput = body.querySelector('[data-chat-key]');
+    const baseInput = body.querySelector('[data-chat-base]');
+    const modelSelect = body.querySelector('[data-chat-model]');
+    const customModel = body.querySelector('[data-chat-model-custom]');
+    const savedModel = readStore(chatModelKey, 'gpt-4o-mini');
+    keyInput.value = readStore(chatKey, '');
+    baseInput.value = readStore(chatBaseKey, DEFAULT_CHAT_BASE);
+    if ([...modelSelect.options].some(option => option.value === savedModel)) modelSelect.value = savedModel;
+    else { modelSelect.value = 'custom'; customModel.hidden = false; customModel.value = savedModel; }
+    body.querySelector('[data-chat-settings-toggle]').addEventListener('click', () => body.querySelector('[data-chat-settings]').classList.toggle('open'));
+    body.querySelector('[data-chat-save]').addEventListener('click', () => {
+      try {
+        const base = normalizeChatBase(baseInput.value);
+        const model = modelSelect.value === 'custom' ? customModel.value.trim() : modelSelect.value;
+        if (!model) { setChatError(win, 'Enter a model name.'); return; }
+        writeStore(chatBaseKey, base);
+        writeStore(chatModelKey, model);
+        const key = keyInput.value.trim();
+        if (key) writeStore(chatKey, key); else { try { localStorage.removeItem(chatKey); } catch(_) { writeStore(chatKey, ''); } }
+        setChatError(win, '');
+        announce('ChatGPT settings saved in this browser');
+      } catch (error) { setChatError(win, error.message); }
+    });
+    body.querySelector('[data-chat-disconnect]').addEventListener('click', () => {
+      keyInput.value = '';
+      try { localStorage.removeItem(chatKey); } catch(_) { writeStore(chatKey, ''); }
+      announce('ChatGPT API key cleared');
+    });
+    modelSelect.addEventListener('change', () => { customModel.hidden = modelSelect.value !== 'custom'; });
+    body.querySelector('[data-chat-new]').addEventListener('click', () => {
+      const chat = freshChat();
+      win.chat.chats.unshift(chat);
+      win.chat.currentId = chat.id;
+      saveChats(win.chat.chats);
+      setChatError(win, '');
+      renderChatApp(win);
+    });
+    body.querySelector('[data-chat-clear]').addEventListener('click', () => {
+      const chat = currentChat(win);
+      chat.messages = [];
+      chat.title = 'New chat';
+      saveChats(win.chat.chats);
+      setChatError(win, '');
+      renderChatApp(win);
+    });
+    body.querySelector('[data-chat-history]').addEventListener('click', event => {
+      const button = event.target.closest('[data-chat-id]');
+      if (!button) return;
+      win.chat.currentId = button.dataset.chatId;
+      renderChatApp(win);
+    });
+    body.querySelector('[data-chat-picker]').addEventListener('change', event => {
+      win.chat.currentId = event.target.value;
+      renderChatApp(win);
+    });
+    body.querySelector('[data-chat-send]').addEventListener('click', () => sendChat(win));
+    body.querySelector('[data-chat-input]').addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendChat(win); }
+    });
+    renderChatApp(win);
+  }
+
+  function parseGithubQuery(raw){
+    let value = String(raw || '').trim().replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\/+$/, '');
+    if (!value) value = DEFAULT_GH_REPO;
+    const parts = value.split('/').filter(Boolean);
+    if (parts.length >= 2) return {type:'repo', owner:parts[0], repo:parts[1], label:parts[0] + '/' + parts[1]};
+    return {type:'user', login:parts[0], label:parts[0]};
+  }
+  function ghHeaders(){
+    const headers = {Accept:'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28'};
+    const pat = readStore(ghPatKey, '').trim();
+    if (pat) headers.Authorization = 'Bearer ' + pat;
+    return headers;
+  }
+  function githubError(status, payload, remaining, reset){
+    const message = payload && payload.message ? String(payload.message) : '';
+    if (status === 401) return 'The GitHub token was rejected. Clear it or paste a valid personal access token.';
+    if (status === 403 && (remaining === '0' || /rate limit/i.test(message))) {
+      const when = reset ? new Date(Number(reset) * 1000).toLocaleTimeString() : 'later';
+      return 'GitHub API rate limit reached. Add a personal access token for a higher limit, or try again after ' + when + '.';
+    }
+    if (status === 404) return 'GitHub could not find that user or repository. Check the name, or add a token if it is private.';
+    if (status) return 'GitHub request failed (' + status + '). ' + message;
+    return 'The browser could not reach the GitHub API (network or CORS). Check your connection and try again.';
+  }
+  async function ghJson(path, win){
+    const response = await fetchWithRetry('https://api.github.com' + path, {headers: ghHeaders(), signal: win.abort ? win.abort.signal : undefined}, 3);
+    win.gh.remaining = response.headers.get('x-ratelimit-remaining');
+    win.gh.reset = response.headers.get('x-ratelimit-reset');
+    const rate = win.el.querySelector('[data-gh-rate]');
+    if (rate) rate.textContent = win.gh.remaining != null ? ('API ' + win.gh.remaining + ' left') : '';
+    let payload = null;
+    try { payload = await response.json(); } catch(_) { payload = null; }
+    if (!response.ok) throw new Error(githubError(response.status, payload, win.gh.remaining, win.gh.reset));
+    return payload;
+  }
+  function setGhStatus(win, html, isError){
+    const panel = win.el.querySelector('[data-gh-panel]');
+    panel.innerHTML = isError ? `<div class="error-banner">${escapeHtml(html)}</div>` : `<p class="small">${escapeHtml(html)}</p>`;
+  }
+  function renderGhTabs(win){
+    win.el.querySelectorAll('[data-gh-tab]').forEach(tab => tab.setAttribute('aria-selected', tab.dataset.ghTab === win.gh.tab ? 'true' : 'false'));
+  }
+  async function loadGithub(win){
+    const query = parseGithubQuery(win.el.querySelector('[data-gh-query]').value);
+    win.gh.query = query;
+    writeStore(ghRepoKey, query.label);
+    renderGhTabs(win);
+    setGhStatus(win, 'Loading ' + query.label + '…');
+    if (win.abort) try { win.abort.abort(); } catch(_) {}
+    win.abort = new AbortController();
+    try {
+      if (query.type === 'user') {
+        const user = await ghJson('/users/' + encodeURIComponent(query.login), win);
+        const repos = await ghJson('/users/' + encodeURIComponent(query.login) + '/repos?sort=updated&per_page=20', win);
+        win.el.querySelector('[data-gh-panel]').innerHTML = `
+          <div class="repo-head">${user.avatar_url ? `<img src="${escapeHtml(user.avatar_url)}" alt="">` : ''}<div>
+            <h3 style="margin:0">${escapeHtml(user.name || user.login)}</h3>
+            <p class="small">${escapeHtml(user.bio || 'Public GitHub profile')}</p>
+            <p class="small">${escapeHtml(String(user.public_repos || 0))} public repos · ${escapeHtml(String(user.followers || 0))} followers</p>
+          </div></div>
+          <div class="gh-list" style="margin-top:12px">${(repos || []).map(repo => `<button class="file-row" type="button" data-gh-open="${escapeHtml(repo.full_name)}"><span>${escapeHtml(repo.full_name)}</span><span class="small">${escapeHtml(repo.description || '')}</span></button>`).join('') || '<p class="small">No public repositories.</p>'}</div>`;
+        return;
+      }
+      const repoPath = '/repos/' + encodeURIComponent(query.owner) + '/' + encodeURIComponent(query.repo);
+      if (win.gh.tab === 'overview') {
+        const repo = await ghJson(repoPath, win);
+        let readmeHtml = '<p class="small">No README preview available.</p>';
+        try {
+          const readme = await ghJson(repoPath + '/readme', win);
+          readmeHtml = formatMarkdown(readme.encoding === 'base64' ? b64ToUtf8(readme.content) : (readme.content || ''));
+        } catch(_) {
+          try {
+            const file = await ghJson(repoPath + '/contents/README.md', win);
+            readmeHtml = formatMarkdown(file.encoding === 'base64' ? b64ToUtf8(file.content) : (file.content || ''));
+          } catch(__) {}
+        }
+        win.el.querySelector('[data-gh-panel]').innerHTML = `
+          <div class="repo-head">${repo.owner && repo.owner.avatar_url ? `<img src="${escapeHtml(repo.owner.avatar_url)}" alt="">` : ''}<div>
+            <h3 style="margin:0"><a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(repo.full_name)}</a></h3>
+            <p class="small">${escapeHtml(repo.description || 'No description provided.')}</p>
+            <p class="small">Default branch: ${escapeHtml(repo.default_branch || 'main')} · ${repo.private ? 'Private' : 'Public'}</p>
+          </div></div>
+          <div class="stat-grid">
+            <div class="stat-card"><strong>${escapeHtml(String(repo.stargazers_count ?? 0))}</strong><span>Stars</span></div>
+            <div class="stat-card"><strong>${escapeHtml(String(repo.forks_count ?? 0))}</strong><span>Forks</span></div>
+            <div class="stat-card"><strong>${escapeHtml(String(repo.open_issues_count ?? 0))}</strong><span>Open issues</span></div>
+            <div class="stat-card"><strong>${escapeHtml(String(repo.watchers_count ?? 0))}</strong><span>Watchers</span></div>
+          </div>
+          <h3 style="font-size:13px">README</h3>
+          <div class="readme">${readmeHtml}</div>`;
+        return;
+      }
+      if (win.gh.tab === 'pulls') {
+        const [open, closed] = await Promise.all([
+          ghJson(repoPath + '/pulls?state=open&per_page=20', win),
+          ghJson(repoPath + '/pulls?state=closed&per_page=10', win)
+        ]);
+        const items = [...(open || []), ...(closed || [])];
+        win.el.querySelector('[data-gh-panel]').innerHTML = items.length ? `<div class="gh-list">${items.map(pr => {
+          const state = pr.merged_at ? 'merged' : pr.state;
+          return `<article class="gh-item"><span class="badge ${escapeHtml(state)}">${escapeHtml(state)}</span><a href="${escapeHtml(pr.html_url)}" target="_blank" rel="noopener noreferrer">#${escapeHtml(String(pr.number))} ${escapeHtml(pr.title)}</a><div class="small">${escapeHtml(pr.user && pr.user.login || 'unknown')} · ${escapeHtml(pr.updated_at || '')}</div></article>`;
+        }).join('')}</div>` : '<p class="small">No pull requests found.</p>';
+        return;
+      }
+      if (win.gh.tab === 'issues') {
+        const issues = await ghJson(repoPath + '/issues?state=all&per_page=30', win);
+        const onlyIssues = (issues || []).filter(item => !item.pull_request);
+        win.el.querySelector('[data-gh-panel]').innerHTML = onlyIssues.length ? `<div class="gh-list">${onlyIssues.map(issue => `<article class="gh-item"><span class="badge ${escapeHtml(issue.state)}">${escapeHtml(issue.state)}</span><a href="${escapeHtml(issue.html_url)}" target="_blank" rel="noopener noreferrer">#${escapeHtml(String(issue.number))} ${escapeHtml(issue.title)}</a><div class="small">${escapeHtml(issue.user && issue.user.login || 'unknown')}</div></article>`).join('')}</div>` : '<p class="small">No issues found.</p>';
+        return;
+      }
+      if (win.gh.tab === 'commits') {
+        const commits = await ghJson(repoPath + '/commits?per_page=20', win);
+        win.el.querySelector('[data-gh-panel]').innerHTML = (commits || []).length ? `<div class="gh-list">${commits.map(commit => `<article class="gh-item"><a href="${escapeHtml(commit.html_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml((commit.commit && commit.commit.message || '').split('\n')[0])}</a><div class="small">${escapeHtml(commit.sha.slice(0, 7))} · ${escapeHtml(commit.commit && commit.commit.author && commit.commit.author.name || 'unknown')}</div></article>`).join('')}</div>` : '<p class="small">No commits found.</p>';
+        return;
+      }
+      const path = win.gh.path || '';
+      const listing = await ghJson(repoPath + '/contents/' + path.split('/').filter(Boolean).map(encodeURIComponent).join('/'), win);
+      if (!Array.isArray(listing)) {
+        const content = listing.encoding === 'base64' ? b64ToUtf8(listing.content || '') : (listing.content || 'This file is too large to preview.');
+        win.el.querySelector('[data-gh-panel]').innerHTML = `<div class="crumbs"><button class="secondary" type="button" data-gh-up>Up</button><span class="small">${escapeHtml(listing.path || path)}</span></div><div class="codeblock"><button class="copy-btn" type="button" data-copy="${escapeHtml(content)}">Copy</button><pre><code>${escapeHtml(content)}</code></pre></div>`;
+        bindCopyButtons(win.el);
+        return;
+      }
+      const crumbs = path ? `<div class="crumbs"><button class="secondary" type="button" data-gh-up>Up</button><span class="small">/${escapeHtml(path)}</span></div>` : '';
+      win.el.querySelector('[data-gh-panel]').innerHTML = crumbs + `<div class="gh-list">${listing.map(item => `<button class="file-row" type="button" data-gh-path="${escapeHtml(item.path)}" data-gh-type="${escapeHtml(item.type)}"><span>${item.type === 'dir' ? '📁' : '📄'} ${escapeHtml(item.name)}</span><span class="small">${item.type === 'dir' ? 'Folder' : ((item.size || 0) + ' B')}</span></button>`).join('')}</div>`;
+    } catch (error) {
+      if (error && error.name === 'AbortError') return;
+      setGhStatus(win, error.message || githubError(), true);
+    }
+  }
+  function bindGithub(win){
+    const body = win.el.querySelector('.win-body');
+    win.gh = {tab:'overview', path:'', remaining:null, reset:null};
+    const query = body.querySelector('[data-gh-query]');
+    const pat = body.querySelector('[data-gh-pat]');
+    query.value = readStore(ghRepoKey, DEFAULT_GH_REPO);
+    pat.value = readStore(ghPatKey, '');
+    body.querySelector('[data-gh-settings-toggle]').addEventListener('click', () => body.querySelector('[data-gh-settings]').classList.toggle('open'));
+    body.querySelector('[data-gh-save]').addEventListener('click', () => {
+      const token = pat.value.trim();
+      if (token) writeStore(ghPatKey, token); else { try { localStorage.removeItem(ghPatKey); } catch(_) { writeStore(ghPatKey, ''); } }
+      announce('GitHub token setting saved in this browser');
+      loadGithub(win);
+    });
+    body.querySelector('[data-gh-clear]').addEventListener('click', () => {
+      pat.value = '';
+      try { localStorage.removeItem(ghPatKey); } catch(_) { writeStore(ghPatKey, ''); }
+      announce('GitHub token cleared');
+      loadGithub(win);
+    });
+    body.querySelector('[data-gh-go]').addEventListener('click', () => { win.gh.path = ''; win.gh.tab = win.gh.tab || 'overview'; loadGithub(win); });
+    query.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); win.gh.path = ''; loadGithub(win); } });
+    body.querySelector('[data-gh-default]').addEventListener('click', () => { query.value = DEFAULT_GH_REPO; win.gh.path = ''; win.gh.tab = 'overview'; loadGithub(win); });
+    body.querySelector('.gh-tabs').addEventListener('click', event => {
+      const tab = event.target.closest('[data-gh-tab]');
+      if (!tab) return;
+      win.gh.tab = tab.dataset.ghTab;
+      if (win.gh.tab !== 'files') win.gh.path = '';
+      loadGithub(win);
+    });
+    body.querySelector('[data-gh-panel]').addEventListener('click', event => {
+      const openRepo = event.target.closest('[data-gh-open]');
+      if (openRepo) { query.value = openRepo.dataset.ghOpen; win.gh.tab = 'overview'; win.gh.path = ''; loadGithub(win); return; }
+      if (event.target.closest('[data-gh-up]')) {
+        const parts = (win.gh.path || '').split('/').filter(Boolean);
+        parts.pop();
+        win.gh.path = parts.join('/');
+        loadGithub(win);
+        return;
+      }
+      const row = event.target.closest('[data-gh-path]');
+      if (!row) return;
+      win.gh.path = row.dataset.ghPath;
+      loadGithub(win);
+    });
+    loadGithub(win);
+  }
+
   function appMarkup(appId){
     if (appId === 'notes') {
       return '<p class="small">Your note is saved only in this browser on this device. Do not use this demo for passwords or sensitive information.</p><textarea class="notearea" maxlength="5000" aria-label="Your note" placeholder="Write an idea, reminder or feature request…"></textarea><div class="actions"><button class="primary" data-note="save" type="button">Save note</button><button class="secondary" data-note="clear" type="button">Clear</button><span class="small" data-note="status" role="status" aria-live="polite"></span></div>';
@@ -545,12 +1127,89 @@
     }
     if (appId === 'settings') {
       const current = document.body.classList.contains('light') ? 'light' : 'dark';
-      return '<div class="settingrow"><div><strong>Appearance</strong><div class="small">Choose the workspace theme.</div></div><select id="themeSelect" aria-label="Theme" style="background:var(--field);color:var(--text);border:1px solid var(--line);padding:8px;border-radius:8px"><option value="dark"' + (current === 'dark' ? ' selected' : '') + '>Dark</option><option value="light"' + (current === 'light' ? ' selected' : '') + '>Light</option></select></div><div class="settingrow"><div><strong>Data storage</strong><div class="small">Notes and preferences use this browser’s local storage.</div></div><span class="small">On-device</span></div><p class="small">This prototype does not create accounts, sync data or connect to external services.</p><p class="small">Keyboard: Alt+Tab switches windows. Ctrl+Alt+Arrow keys snap the focused window. Escape closes menus, then the focused window.</p>';
+      return '<div class="settingrow"><div><strong>Appearance</strong><div class="small">Choose the workspace theme.</div></div><select id="themeSelect" aria-label="Theme" style="background:var(--field);color:var(--text);border:1px solid var(--line);padding:8px;border-radius:8px"><option value="dark"' + (current === 'dark' ? ' selected' : '') + '>Dark</option><option value="light"' + (current === 'light' ? ' selected' : '') + '>Light</option></select></div><div class="settingrow"><div><strong>Data storage</strong><div class="small">Notes, theme, chats, API keys and GitHub tokens use this browser’s local storage.</div></div><span class="small">On-device</span></div><p class="small">This prototype does not create Lighting OS accounts or sync data. ChatGPT and GitHub contact their APIs only when you use those apps. Keys stay in this browser and are never committed.</p><p class="small">Keyboard: Alt+Tab switches windows. Ctrl+Alt+Arrow keys snap the focused window. Escape closes menus, then the focused window.</p>';
     }
     if (appId === 'security') {
-      return '<div class="banner"><strong>Demonstration only</strong><p class="small">This screen does not scan your device, detect threats, run antivirus checks or control your firewall.</p></div><h3 style="font-size:14px">What this prototype does</h3><p class="small">It displays an informational interface only. No security protection is provided by this browser demo.</p><h3 style="font-size:14px">Before a real security feature ships</h3><p class="small">It needs a defined technical design, appropriate permissions, independent testing and accurate documentation. We will not show fake protection results.</p>';
+      return '<div class="banner"><strong>Demonstration only</strong><p class="small">This screen does not scan your device, detect threats, run antivirus checks or control your firewall.</p></div><h3 style="font-size:14px">What this prototype does</h3><p class="small">It displays an informational interface only. No security protection is provided by this browser demo.</p><h3 style="font-size:14px">Keys and tokens</h3><p class="small">ChatGPT API keys and GitHub personal access tokens are stored only in this browser’s local storage. They are never committed to the repository. Clear them from each app when you are done.</p><h3 style="font-size:14px">Before a real security feature ships</h3><p class="small">It needs a defined technical design, appropriate permissions, independent testing and accurate documentation. We will not show fake protection results.</p>';
     }
-    return '<h3 style="margin-top:0">A workspace prototype in development.</h3><p class="small">Lighting OS is a workspace app available as a browser preview and as a Windows desktop app. The Windows build runs on top of Windows; it does not replace Windows or boot independently.</p><h3 style="font-size:13px">V1 goals</h3><ul class="small" style="line-height:1.9;padding-left:20px"><li>Responsive layout for phones and computers</li><li>Working basic applications</li><li>Clear privacy and security boundaries</li><li>Reliable hosting and documentation</li><li>Feedback-led improvements</li></ul><p class="small">This preview adds a desktop shell with movable windows, snapping, and a centered taskbar. Notes and theme preferences still stay in this browser.</p>';
+    if (appId === 'chatgpt') {
+      return `<div class="app-shell">
+        <div class="app-toolbar">
+          <button class="primary" type="button" data-chat-new>New chat</button>
+          <button class="secondary" type="button" data-chat-clear>Clear chat</button>
+          <select class="grow" data-chat-picker aria-label="Saved chats"></select>
+          <button class="secondary" type="button" data-chat-settings-toggle>Settings</button>
+        </div>
+        <div class="settings-panel" data-chat-settings>
+          <label>OpenAI API key
+            <input data-chat-key type="password" autocomplete="off" spellcheck="false" placeholder="sk-... stays in this browser">
+          </label>
+          <p class="small">The key is stored only in this browser’s local storage. It is never committed to the repository or sent anywhere except the Base URL below.</p>
+          <label>OpenAI-compatible Base URL
+            <input data-chat-base type="url" spellcheck="false" placeholder="https://api.openai.com/v1">
+          </label>
+          <p class="small">Optional. Point this at a local server such as http://localhost:11434/v1. A key is required for api.openai.com and optional for many local servers.</p>
+          <div class="settings-row">
+            <label>Model
+              <select data-chat-model aria-label="Model">
+                <option value="gpt-4o-mini">gpt-4o-mini</option>
+                <option value="gpt-4o">gpt-4o</option>
+                <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+                <option value="custom">Custom model</option>
+              </select>
+            </label>
+            <label>Custom model name
+              <input data-chat-model-custom type="text" hidden placeholder="llama3.2 or another model id">
+            </label>
+          </div>
+          <div class="settings-row">
+            <button class="primary" type="button" data-chat-save>Save settings</button>
+            <button class="secondary" type="button" data-chat-disconnect>Clear / disconnect key</button>
+          </div>
+        </div>
+        <div class="error-banner" data-chat-error hidden></div>
+        <div class="chat-layout">
+          <nav class="chat-history" data-chat-history aria-label="Chat history"></nav>
+          <div class="chat-main">
+            <div class="chat-log" data-chat-log role="log" aria-live="polite"></div>
+            <div class="chat-composer">
+              <textarea data-chat-input rows="2" maxlength="8000" aria-label="Message ChatGPT" placeholder="Message ChatGPT"></textarea>
+              <button class="primary" type="button" data-chat-send>Send</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+    if (appId === 'github') {
+      return `<div class="app-shell">
+        <div class="app-toolbar">
+          <input class="grow" data-gh-query type="text" spellcheck="false" aria-label="GitHub owner/repo or username" placeholder="owner/repo or username">
+          <button class="primary" type="button" data-gh-go>Open</button>
+          <button class="secondary" type="button" data-gh-default>Lighting OS</button>
+          <button class="secondary" type="button" data-gh-settings-toggle>Token</button>
+          <span class="small" data-gh-rate></span>
+        </div>
+        <div class="settings-panel" data-gh-settings>
+          <label>Personal access token (optional)
+            <input data-gh-pat type="password" autocomplete="off" spellcheck="false" placeholder="ghp_... stays in this browser">
+          </label>
+          <p class="small">Public repositories work without a token. A token stays in this browser’s local storage, raises rate limits, and can open private repos you can access. It is never committed.</p>
+          <div class="settings-row">
+            <button class="primary" type="button" data-gh-save>Save token</button>
+            <button class="secondary" type="button" data-gh-clear>Clear token</button>
+          </div>
+        </div>
+        <div class="gh-tabs" role="tablist" aria-label="GitHub views">
+          <button class="gh-tab" type="button" role="tab" data-gh-tab="overview" aria-selected="true">Overview</button>
+          <button class="gh-tab" type="button" role="tab" data-gh-tab="pulls" aria-selected="false">Pull requests</button>
+          <button class="gh-tab" type="button" role="tab" data-gh-tab="issues" aria-selected="false">Issues</button>
+          <button class="gh-tab" type="button" role="tab" data-gh-tab="commits" aria-selected="false">Commits</button>
+          <button class="gh-tab" type="button" role="tab" data-gh-tab="files" aria-selected="false">Files</button>
+        </div>
+        <div class="gh-panel" data-gh-panel role="tabpanel"></div>
+      </div>`;
+    }
+    return '<h3 style="margin-top:0">A workspace prototype in development.</h3><p class="small">Lighting OS is a workspace app available as a browser preview and as a Windows desktop app. The Windows build runs on top of Windows; it does not replace Windows or boot independently.</p><h3 style="font-size:13px">V1 goals</h3><ul class="small" style="line-height:1.9;padding-left:20px"><li>Responsive layout for phones and computers</li><li>Working basic applications, including ChatGPT and GitHub</li><li>Clear privacy and security boundaries</li><li>Reliable hosting and documentation</li><li>Feedback-led improvements</li></ul><p class="small">This preview adds a desktop shell with movable windows, snapping, and a centered taskbar. Notes, theme preferences, chats, and optional API keys stay in this browser.</p>';
   }
 
   function bindApp(win){
@@ -586,6 +1245,10 @@
       body.querySelector('#themeSelect').addEventListener('change', event => applyTheme(event.target.value));
     } else if (win.appId === 'clock') {
       updateClock();
+    } else if (win.appId === 'chatgpt') {
+      bindChatgpt(win);
+    } else if (win.appId === 'github') {
+      bindGithub(win);
     }
   }
 
@@ -620,7 +1283,7 @@
 
   function createWindowEl(win){
     const el = document.createElement('section');
-    el.className = 'win opening';
+    el.className = 'win opening app-' + win.appId;
     el.tabIndex = -1;
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'false');
@@ -684,12 +1347,13 @@
     if (isMobile()) snapWindow(win, 'max');
     bringToFront(win);
     renderTaskbar();
-    const first = win.el.querySelector('.win-body textarea, .win-body button, .win-body select') || win.el.querySelector('[data-act="close"]');
+    const first = win.el.querySelector('.win-body textarea, .win-body input, .win-body button, .win-body select') || win.el.querySelector('[data-act="close"]');
     if (first) first.focus();
     announce(app.title + ' opened');
   }
 
   function closeWin(win){
+    if (win.abort) try { win.abort.abort(); } catch(_) {}
     const finish = () => {
       win.el.remove();
       state.windows = state.windows.filter(item => item.id !== win.id);

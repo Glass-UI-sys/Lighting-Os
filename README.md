@@ -12,9 +12,11 @@ Lighting OS is a responsive workspace available as a browser preview and as a Wi
 - Notes saved locally in the current browser
 - Basic four-operation calculator
 - Clock using the device's local time
+- ChatGPT assistant using the OpenAI Chat Completions API, with a local API key, optional custom Base URL, and model selector
+- GitHub browser for public repositories, pull requests, issues, commits, and files, with an optional local personal access token
 - Dark and light appearance settings
 - Informational Security Center with clear demo-only limitations
-- No external JavaScript libraries, analytics or remote services
+- No external JavaScript libraries or analytics
 
 ## Run locally
 
@@ -39,10 +41,12 @@ The separate `jekyll-docker.yml` workflow performs a build check on pushes and p
 
 ## Privacy and safety notes
 
-- Notes and theme preferences are stored in the browser's local storage on the current device.
+- Notes, theme preferences, ChatGPT conversations, and optional API keys or GitHub tokens are stored in the browser's local storage on the current device.
 - Do not use the Notes demo to store passwords or sensitive information.
+- ChatGPT sends prompts only to the Base URL you configure. The default is `https://api.openai.com/v1`. Keys are never committed to this repository.
+- GitHub loads public data from `https://api.github.com`. A personal access token is optional and stays in this browser.
 - The Security Center is informational only. It does not scan devices, detect malware, activate a firewall or provide protection.
-- This prototype has no account system, cloud sync, telemetry or authentication.
+- This prototype has no Lighting OS account system, cloud sync, telemetry or authentication.
 
 ## Windows desktop app
 
@@ -74,6 +78,8 @@ The GitHub Actions workflow **Build Lighting OS for Windows** also creates a dow
 - Clear the test note and confirm it is removed.
 - Test Calculator buttons and keyboard input (for example, 25 × 4 = 100).
 - Confirm the Clock follows the device's local time.
+- Open ChatGPT, confirm Settings can save and clear a key locally, and confirm a missing OpenAI key shows a clear error.
+- Open GitHub, load `Glass-UI-sys/Lighting-Os`, and switch among Overview, Pull requests, Issues, Commits, and Files.
 - Switch between dark and light themes and check that the desktop, taskbar, and app windows remain readable.
 - Drag a window by its title bar, resize it from an edge or corner, and confirm the focused window comes to the front.
 - Drag a window to the left, right, top, and a corner, and confirm the snap preview appears before drop.

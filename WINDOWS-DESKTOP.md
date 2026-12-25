@@ -53,6 +53,7 @@ Merging code and publishing a public release remain review steps; automated work
 - The desktop shell loads the bundled local `index.html`; it does not load the website from a remote server.
 - Node integration is disabled in the page, context isolation is enabled, and renderer sandboxing is enabled.
 - New windows are blocked. HTTPS links are opened in the user's default browser.
+- ChatGPT and GitHub may contact `api.openai.com`, a user-chosen OpenAI-compatible Base URL, or `api.github.com`. API keys and tokens stay in local storage.
 - No device scanning, antivirus, firewall control, administrator access, accounts, cloud sync or automatic updates are implemented.
 - The installer is currently unsigned. Windows may display a publisher or SmartScreen warning. Do not bypass warnings; a production public release should be signed with a verified publisher certificate and reviewed.
 - Test the installer on a Windows test account before recommending it to other people.
