@@ -1,0 +1,11 @@
+# Lighting OS first bootable prototype: Debian 13 + KDE Plasma.
+task-kde-desktop
+calamares
+calamares-settings-debian
+firefox-esr
+dolphin
+konsole
+kate
+firmware-linux
+network-manager
+sudo
