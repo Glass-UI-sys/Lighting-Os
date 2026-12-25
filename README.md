@@ -1,6 +1,6 @@
-# Lighting OS — V1 Browser Preview
+# Lighting OS — Web and Windows Desktop
 
-Lighting OS V1 is a small, dependency-free, browser-based workspace prototype. It is **not** a bootable operating system and does not replace or control the device's operating system.
+Lighting OS is a responsive workspace available as a browser preview and as a Windows desktop app. The Windows build runs on top of Windows; it is **not** a bootable operating system and does not replace or control Windows or its system components.
 
 ## Included features
 
@@ -39,6 +39,29 @@ The separate `jekyll-docker.yml` workflow performs a build check on pushes and p
 - Do not use the Notes demo to store passwords or sensitive information.
 - The Security Center is informational only. It does not scan devices, detect malware, activate a firewall or provide protection.
 - This prototype has no account system, cloud sync, telemetry or authentication.
+
+## Windows desktop app
+
+The repository includes an Electron wrapper that opens the same Lighting OS interface in a Windows desktop window.
+
+Requirements: Windows 10 or later and Node.js 24.
+
+Run locally:
+
+```powershell
+npm install
+npm start
+```
+
+Build an x64 Windows installer:
+
+```powershell
+npm run dist:win
+```
+
+The installer is generated in `release/`. For details, see [WINDOWS-DESKTOP.md](WINDOWS-DESKTOP.md).
+
+The GitHub Actions workflow **Build Lighting OS for Windows** also creates a downloadable installer artifact for the Windows desktop branch and its pull request. The CI installer is currently unsigned, so a public release still needs code signing and testing on Windows devices.
 
 ## Manual V1 QA checklist
 
