@@ -21,3 +21,12 @@ sudo
 fonts-inter
 fonts-noto
 fonts-noto-color-emoji
+plymouth
+plymouth-themes
+plymouth-label
+python3-pyqt6
+python3-pyqt6.qtsvg
+qml6-module-qtqml
+qml6-module-qtquick
+qml6-module-qtquick-window
+xdg-user-dirs

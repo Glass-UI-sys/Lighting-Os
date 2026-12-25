@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#061329"/>
+      <stop offset="0.55" stop-color="#0a2850"/>
+      <stop offset="1" stop-color="#102044"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.38" r="0.62">
+      <stop offset="0" stop-color="#1e87d9" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#061329" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#36c8f4"/>
+      <stop offset="1" stop-color="#315ee9"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#62ddff"/>
+      <stop offset="0.5" stop-color="#2b8de7"/>
+      <stop offset="1" stop-color="#5b5ee7"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#night)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <path d="M70 300 C160 150 300 110 430 170 C520 210 540 300 470 350 C400 400 280 390 230 330 C190 280 250 230 320 235"
+        fill="none" stroke="url(#ribbon)" stroke-width="18" stroke-linecap="round" opacity="0.7"/>
+  <g transform="translate(276 78)">
+    <rect x="0" y="0" width="88" height="88" rx="22" fill="url(#tile)"/>
+    <path d="M50 10 24 48h18l-3 30 27-42H48z" fill="#ffffff"/>
+  </g>
+  <text x="320" y="210" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="36" font-weight="700" fill="#ebf3fc">Lighting OS</text>
+  <text x="320" y="242" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="16" fill="#9dc4e6">Live session  ·  Experimental development image</text>
+</svg>

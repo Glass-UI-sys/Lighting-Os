@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Lighting OS
+Description=Original Lighting OS aurora boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/lighting-os
+ScriptFile=/usr/share/plymouth/themes/lighting-os/lighting-os.script

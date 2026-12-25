@@ -1,0 +1,32 @@
+#!/bin/bash
+# Brand generated GRUB live-menu titles after live-build writes the ISO boot files.
+set -eu
+
+brand_cfg() {
+    local cfg="$1"
+    [ -f "${cfg}" ] || return 0
+    sed -i \
+        -e 's/Live system/Lighting OS Live/g' \
+        -e 's/fail-safe mode/safe graphics \/ recovery/g' \
+        -e 's/Utilities\.\.\./Utilities and recovery.../g' \
+        "${cfg}"
+}
+
+if [ -d binary/boot/grub ]; then
+    for cfg in binary/boot/grub/*.cfg; do
+        brand_cfg "${cfg}"
+    done
+fi
+
+if [ -f binary/isolinux/live.cfg ]; then
+    sed -i \
+        -e 's/Live system/Lighting OS Live/g' \
+        -e 's/fail-safe mode/safe graphics \/ recovery/g' \
+        binary/isolinux/live.cfg
+fi
+
+if [ -f binary/isolinux/menu.cfg ]; then
+    sed -i 's/Boot menu/Lighting OS/g' binary/isolinux/menu.cfg || true
+fi
+
+exit 0

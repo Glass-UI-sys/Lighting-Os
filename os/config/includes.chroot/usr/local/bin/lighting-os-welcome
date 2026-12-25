@@ -1,0 +1,342 @@
+#!/usr/bin/env python3
+"""Lighting OS first-boot Welcome app."""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from PyQt6.QtCore import Qt, QSize
+from PyQt6.QtGui import QColor, QFont, QIcon, QPixmap
+from PyQt6.QtWidgets import (
+    QApplication,
+    QCheckBox,
+    QFrame,
+    QGridLayout,
+    QHBoxLayout,
+    QLabel,
+    QMainWindow,
+    QPushButton,
+    QSizePolicy,
+    QVBoxLayout,
+    QWidget,
+)
+
+CONFIG_DIR = Path.home() / ".config" / "lighting-os"
+CONFIG_PATH = CONFIG_DIR / "welcome.json"
+EMBLEM_CANDIDATES = (
+    Path("/usr/share/icons/hicolor/scalable/apps/lighting-os.svg"),
+    Path("/usr/share/icons/hicolor/256x256/apps/lighting-os.png"),
+    Path("/usr/share/pixmaps/lighting-os.png"),
+)
+
+STYLE = """
+QMainWindow, QWidget#root {
+    background: #0b1525;
+    color: #ebf3fc;
+    font-family: Inter, "Noto Sans", sans-serif;
+}
+QLabel#eyebrow {
+    color: #65b7ff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+QLabel#title {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+}
+QLabel#tagline {
+    color: #9db1c9;
+    font-size: 14px;
+}
+QLabel#section {
+    color: #d7e6f6;
+    font-size: 13px;
+    font-weight: 600;
+}
+QFrame#hero, QFrame#card {
+    background: rgba(16, 27, 45, 230);
+    border: 1px solid rgba(101, 183, 255, 48);
+    border-radius: 18px;
+}
+QFrame#card:hover {
+    border: 1px solid rgba(101, 183, 255, 140);
+    background: rgba(21, 35, 57, 240);
+}
+QLabel#cardTitle {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 650;
+}
+QLabel#cardBody {
+    color: #9db1c9;
+    font-size: 12px;
+}
+QPushButton#cardAction {
+    background: #3491f5;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-weight: 600;
+}
+QPushButton#cardAction:hover {
+    background: #49aafa;
+}
+QPushButton#cardAction:disabled {
+    background: #243656;
+    color: #9db1c9;
+}
+QCheckBox {
+    color: #d7e6f6;
+    spacing: 8px;
+}
+QLabel#footnote {
+    color: #7f96b0;
+    font-size: 11px;
+}
+"""
+
+
+def load_config() -> dict:
+    data = {"show_at_startup": True}
+    try:
+        if CONFIG_PATH.is_file():
+            loaded = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                data.update(loaded)
+    except (OSError, json.JSONDecodeError):
+        pass
+    data["show_at_startup"] = bool(data.get("show_at_startup", True))
+    return data
+
+
+def save_config(data: dict) -> None:
+    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    CONFIG_PATH.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+def is_live_session() -> bool:
+    if os.environ.get("LIGHTING_OS_ASSUME_LIVE") == "1":
+        return True
+    if Path("/run/live/medium").exists() or Path("/lib/live/mount/medium").exists():
+        return True
+    try:
+        cmdline = Path("/proc/cmdline").read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return "boot=live" in cmdline
+
+
+def emblem_pixmap(size: int) -> QPixmap:
+    for candidate in EMBLEM_CANDIDATES:
+        if candidate.is_file():
+            pixmap = QIcon(str(candidate)).pixmap(QSize(size, size))
+            if not pixmap.isNull():
+                return pixmap
+    pixmap = QPixmap(size, size)
+    pixmap.fill(QColor("#3491f5"))
+    return pixmap
+
+
+def launch(command: list[str]) -> None:
+    if not command:
+        return
+    binary = command[0]
+    if shutil.which(binary) is None:
+        return
+    subprocess.Popen(command, start_new_session=True)
+
+
+class ActionCard(QFrame):
+    def __init__(self, title: str, body: str, action: str, callback, enabled: bool = True):
+        super().__init__()
+        self.setObjectName("card")
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(18, 16, 18, 16)
+        layout.setSpacing(8)
+
+        title_label = QLabel(title)
+        title_label.setObjectName("cardTitle")
+        body_label = QLabel(body)
+        body_label.setObjectName("cardBody")
+        body_label.setWordWrap(True)
+
+        button = QPushButton(action)
+        button.setObjectName("cardAction")
+        button.setEnabled(enabled)
+        button.clicked.connect(callback)
+
+        layout.addWidget(title_label)
+        layout.addWidget(body_label)
+        layout.addStretch(1)
+        layout.addWidget(button, alignment=Qt.AlignmentFlag.AlignLeft)
+
+
+class WelcomeWindow(QMainWindow):
+    def __init__(self) -> None:
+        super().__init__()
+        self.config = load_config()
+        self.live = is_live_session()
+        self.setWindowTitle("Welcome to Lighting OS")
+        self.setMinimumSize(920, 640)
+        self.resize(980, 680)
+
+        root = QWidget()
+        root.setObjectName("root")
+        self.setCentralWidget(root)
+        outer = QVBoxLayout(root)
+        outer.setContentsMargins(28, 24, 28, 22)
+        outer.setSpacing(18)
+
+        hero = QFrame()
+        hero.setObjectName("hero")
+        hero_layout = QHBoxLayout(hero)
+        hero_layout.setContentsMargins(22, 20, 22, 20)
+        hero_layout.setSpacing(18)
+
+        emblem = QLabel()
+        emblem.setPixmap(emblem_pixmap(84))
+        emblem.setFixedSize(84, 84)
+
+        text_col = QVBoxLayout()
+        eyebrow = QLabel("LIGHTING OS")
+        eyebrow.setObjectName("eyebrow")
+        title = QLabel("Welcome")
+        title.setObjectName("title")
+        tagline = QLabel("A calm, original desktop with a familiar workflow — ready to try, not yet a finished release.")
+        tagline.setObjectName("tagline")
+        tagline.setWordWrap(True)
+        text_col.addWidget(eyebrow)
+        text_col.addWidget(title)
+        text_col.addWidget(tagline)
+        text_col.addStretch(1)
+
+        hero_layout.addWidget(emblem, alignment=Qt.AlignmentFlag.AlignTop)
+        hero_layout.addLayout(text_col, 1)
+        outer.addWidget(hero)
+
+        section = QLabel("Quick setup")
+        section.setObjectName("section")
+        outer.addWidget(section)
+
+        grid = QGridLayout()
+        grid.setHorizontalSpacing(14)
+        grid.setVerticalSpacing(14)
+
+        cards = [
+            ActionCard(
+                "Wi-Fi & Network",
+                "Join a wireless network or review wired connections.",
+                "Open network settings",
+                lambda: launch(["systemsettings", "kcm_networkmanagement"]),
+            ),
+            ActionCard(
+                "Display & Scaling",
+                "Adjust resolution, refresh rate, and interface scale.",
+                "Open display settings",
+                lambda: launch(["systemsettings", "kcm_kscreen"]),
+            ),
+            ActionCard(
+                "Appearance & Themes",
+                "Choose a global theme, colors, and desktop style.",
+                "Open appearance",
+                lambda: launch(["systemsettings", "kcm_lookandfeel"]),
+            ),
+            ActionCard(
+                "App Store",
+                "Browse and install software with Discover.",
+                "Open Discover",
+                lambda: launch(["plasma-discover"]),
+            ),
+        ]
+
+        if self.live:
+            cards.append(
+                ActionCard(
+                    "Install Lighting OS",
+                    "Start the experimental Calamares installer. Use a spare disk or virtual machine only.",
+                    "Launch installer",
+                    self.launch_installer,
+                    enabled=self.installer_available(),
+                )
+            )
+
+        for index, card in enumerate(cards):
+            grid.addWidget(card, index // 3, index % 3)
+        outer.addLayout(grid)
+        outer.addStretch(1)
+
+        footer = QHBoxLayout()
+        self.startup = QCheckBox("Show at startup")
+        self.startup.setChecked(self.config.get("show_at_startup", True))
+        self.startup.toggled.connect(self.on_startup_toggled)
+        footnote = QLabel("Experimental development image. Boot-test in a virtual machine before any hardware install.")
+        footnote.setObjectName("footnote")
+        footnote.setWordWrap(True)
+        footer.addWidget(self.startup)
+        footer.addStretch(1)
+        footer.addWidget(footnote, 1)
+        outer.addLayout(footer)
+
+    def installer_available(self) -> bool:
+        return any(
+            shutil.which(name)
+            for name in ("lighting-os-launch-installer", "calamares-install-debian", "calamares")
+        )
+
+    def launch_installer(self) -> None:
+        if shutil.which("lighting-os-launch-installer"):
+            launch(["lighting-os-launch-installer"])
+        elif shutil.which("calamares-install-debian"):
+            launch(["calamares-install-debian"])
+        elif shutil.which("calamares"):
+            launch(["calamares"])
+
+    def on_startup_toggled(self, checked: bool) -> None:
+        self.config["show_at_startup"] = bool(checked)
+        save_config(self.config)
+
+
+def main() -> int:
+    autostart = "--autostart" in sys.argv
+    config = load_config()
+    if autostart and not config.get("show_at_startup", True):
+        return 0
+
+    QApplication.setHighDpiScaleFactorRoundingPolicy(
+        Qt.HighDpiScaleFactorRoundingPolicy.PassThrough
+    )
+    app = QApplication(sys.argv)
+    app.setApplicationName("Lighting OS Welcome")
+    app.setDesktopFileName("lighting-os-welcome")
+    font = QFont("Inter")
+    font.setPointSize(10)
+    app.setFont(font)
+    app.setStyleSheet(STYLE)
+
+    window = WelcomeWindow()
+    icon_path = next((path for path in EMBLEM_CANDIDATES if path.is_file()), None)
+    if icon_path:
+        window.setWindowIcon(QIcon(str(icon_path)))
+    window.show()
+
+    screenshot = os.environ.get("LIGHTING_OS_WELCOME_SCREENSHOT")
+    if screenshot:
+        app.processEvents()
+        window.grab().save(screenshot)
+
+    if os.environ.get("LIGHTING_OS_WELCOME_QUIT") == "1":
+        return 0
+    return app.exec()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
