@@ -4,6 +4,10 @@ Lighting OS is a responsive workspace available as a browser preview and as a Wi
 
 ## Included features
 
+- Desktop shell with a centered taskbar, Start menu, Quick Settings, and system tray
+- Movable, resizable windows with focus stacking, minimize, maximize, and close
+- Edge snapping with a translucent preview, Snap Layouts on the maximize button, and restore-on-drag
+- Keyboard window switching with Alt+Tab and snapping with Ctrl+Alt+Arrow keys
 - Responsive layout for desktop and mobile screens
 - Notes saved locally in the current browser
 - Basic four-operation calculator
@@ -65,14 +69,20 @@ The GitHub Actions workflow **Build Lighting OS for Windows** also creates a dow
 
 ## Manual V1 QA checklist
 
-- Open the home page on a desktop browser and a narrow phone viewport.
+- Open the desktop on a wide browser window and a narrow phone viewport.
 - Open Notes, save a harmless test note, close and reopen Notes, and confirm it remains in the same browser.
 - Clear the test note and confirm it is removed.
 - Test Calculator buttons and keyboard input (for example, 25 × 4 = 100).
 - Confirm the Clock follows the device's local time.
-- Switch between dark and light themes and check that cards and app windows remain readable.
-- Use Tab and Shift+Tab to move through app windows; press Escape to close them and confirm focus returns to the button that opened them.
+- Switch between dark and light themes and check that the desktop, taskbar, and app windows remain readable.
+- Drag a window by its title bar, resize it from an edge or corner, and confirm the focused window comes to the front.
+- Drag a window to the left, right, top, and a corner, and confirm the snap preview appears before drop.
+- Hover the maximize button, choose a Snap Layout zone, then drag the snapped window to restore it.
+- Use Alt+Tab to switch windows and Ctrl+Alt+Arrow keys to snap or restore the focused window.
+- Open Start and Quick Settings, then press Escape to close them.
+- Use Tab and Shift+Tab inside an app window; press Escape to close it and confirm focus returns to the control that opened it.
 - Confirm the Security Center clearly says that no device scan or protection is performed.
+- On a phone-width viewport, confirm apps open maximized and the taskbar, Start menu, and desktop icons remain usable.
 
 ## Next development goals
 
