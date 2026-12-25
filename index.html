@@ -2,141 +2,1019 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101323">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
   <meta name="description" content="Lighting OS — a responsive workspace available on the web and Windows desktop.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236ce5d3'/><text x='16' y='22' text-anchor='middle' font-size='18' font-family='Segoe UI,sans-serif' font-weight='700' fill='%23101323'>L</text></svg>">
   <title>Lighting OS</title>
   <style>
-    :root{color-scheme:dark;--bg:#0b0e18;--panel:#131827;--panel2:#192137;--panel3:#202a43;--text:#f3f5ff;--muted:#9ba6c2;--line:rgba(177,192,231,.13);--accent:#9c8cff;--mint:#6ce5d3;--good:#75d6a1;--surface:rgba(19,24,39,.88);--surface-soft:rgba(19,24,39,.7);--window:#151b2c;--field:#0d1220;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,rgba(112,96,220,.17),transparent 36%),var(--bg);color:var(--text)}
-    button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-    .topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line);background:rgba(11,14,24,.82);backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
-    .brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.3px}.mark{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;color:#101323;background:linear-gradient(135deg,var(--mint),var(--accent));font-weight:900}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:2px}
-    .topright{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px}.pill{padding:7px 10px;border:1px solid rgba(108,229,211,.25);border-radius:999px;color:var(--mint);background:rgba(108,229,211,.07);font-size:10px;font-weight:800;letter-spacing:.6px}
-    .layout{width:min(1220px,100%);margin:0 auto;padding:28px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px}.sidebar{height:fit-content;position:sticky;top:92px;border:1px solid var(--line);background:rgba(19,24,39,.84);border-radius:18px;padding:14px}
-    .side-label{color:#74809f;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;padding:10px}.navbtn{min-height:44px;width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:var(--muted);border-radius:10px;padding:11px 12px;text-align:left;margin:2px 0}.sectionhead{scroll-margin-top:84px}.navbtn:hover,.navbtn.active{background:var(--panel3);color:var(--text)}.navbtn .ico{width:20px;text-align:center}
-    .sidenote{margin:20px 4px 4px;padding:12px;border-radius:12px;background:rgba(156,140,255,.08);border:1px solid rgba(156,140,255,.15);color:var(--muted);font-size:10px;line-height:1.55}
-    main{min-width:0;scroll-margin-top:84px}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:7px 0 22px}.eyebrow{color:var(--mint);font-size:10px;text-transform:uppercase;letter-spacing:1.7px;font-weight:800}h1{margin:8px 0;font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;line-height:1.1}.sub{color:var(--muted);margin:0;line-height:1.6;max-width:610px;font-size:13px}.datecard{text-align:right;color:var(--muted);font-size:11px;white-space:nowrap}.datecard strong{display:block;color:var(--text);font-size:23px;margin-bottom:4px}
-    .hero{position:relative;overflow:hidden;border:1px solid rgba(156,140,255,.23);border-radius:20px;padding:24px;background:linear-gradient(112deg,rgba(91,78,174,.28),rgba(29,43,69,.76) 58%,rgba(22,87,92,.25));box-shadow:0 24px 70px rgba(0,0,0,.28)}.hero:after{content:"✳";position:absolute;right:30px;top:-50px;font-size:180px;color:rgba(255,255,255,.045);pointer-events:none}.hero h2{margin:0 0 8px;font-size:19px}.hero p{color:#c3cce4;margin:0;font-size:12px;line-height:1.6;max-width:580px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;position:relative;z-index:1}
-    .primary,.secondary{border-radius:10px;padding:10px 14px;border:1px solid transparent;font-weight:750;font-size:11px}.primary{background:var(--accent);color:#141127}.secondary{background:rgba(12,16,30,.35);color:var(--text);border-color:var(--line)}.primary:hover,.secondary:hover{filter:brightness(1.1)}
-    .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:25px 0 12px;gap:12px}.sectionhead h2{margin:0;font-size:15px}.sectionhead span{color:var(--muted);font-size:10px}.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.app{min-height:132px;text-align:left;color:var(--text);border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:15px;transition:transform .16s,border-color .16s}.app:hover{transform:translateY(-3px);border-color:rgba(156,140,255,.5);background:var(--panel2)}.appicon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,rgba(156,140,255,.22),rgba(108,229,211,.13));font-size:18px;margin-bottom:13px}.app strong{display:block;font-size:12px;margin-bottom:5px}.app p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}
-    .bottom{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:12px}.infocard{border:1px solid var(--line);background:var(--surface-soft);border-radius:16px;padding:16px}.infocard h3{margin:0 0 10px;font-size:12px}.inforow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.inforow strong{color:var(--text)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:7px}.small{color:var(--muted);font-size:10px;line-height:1.6}
-    footer{color:#75809d;font-size:9px;text-align:center;padding:22px 12px 30px}
-    .overlay{position:fixed;inset:0;z-index:20;background:rgba(4,6,14,.74);backdrop-filter:blur(8px);display:none;place-items:center;padding:16px}.overlay.open{display:grid}.window{width:min(540px,100%);max-height:90vh;overflow:auto;border:1px solid rgba(190,196,232,.2);border-radius:18px;background:var(--window);box-shadow:0 30px 100px rgba(0,0,0,.55)}.windowhead{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--window)}.windowhead strong{font-size:13px}.close{border:1px solid var(--line);color:var(--muted);background:transparent;border-radius:8px;width:30px;height:30px;font-size:17px}.windowbody{padding:17px}.notearea{width:100%;min-height:175px;resize:vertical;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px;line-height:1.5}.calcdisplay{width:100%;background:var(--field);border:1px solid var(--line);border-radius:11px;padding:16px;font-size:26px;text-align:right;color:var(--text);margin-bottom:11px;overflow:hidden}.calcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.calcgrid button{padding:13px 7px;border-radius:9px;border:1px solid var(--line);background:var(--panel3);color:var(--text)}.calcgrid .op{color:var(--mint)}
-    .settingrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
-    .light{--bg:#edf0fa;--panel:#fff;--panel2:#f7f8ff;--panel3:#e7eafa;--text:#192039;--muted:#5f6985;--line:rgba(38,51,88,.15);--surface:#fff;--surface-soft:#fff;--window:#fff;--field:#f7f8fc;color-scheme:light;background:radial-gradient(ellipse at 85% 0%,rgba(112,96,220,.12),transparent 36%),var(--bg)}.light .topbar{background:rgba(245,247,255,.88)}.light .hero p{color:#e2e7fa}.light .window,.light .windowhead{background:#fff}.light .notearea,.light .calcdisplay{background:#f7f8fc;color:#192039}.light .calcgrid button{background:#eef0f8;color:#192039}
-    @media(max-width:850px){.layout{grid-template-columns:1fr;padding:18px}.sidebar{position:static;display:flex;gap:4px;overflow-x:auto;padding:8px}.side-label,.sidenote{display:none}.navbtn{width:auto;white-space:nowrap;padding:9px 11px}.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.topbar{height:58px;padding:0 14px}.topright{gap:8px;font-size:10px}.pill{font-size:9px;padding:6px 8px}.layout{padding:13px;gap:16px}.welcome{align-items:flex-start}.datecard{display:none}.hero{padding:19px}.hero:after{right:0;font-size:120px}.apps{gap:8px}.app{min-height:122px;padding:12px}.bottom{grid-template-columns:1fr}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+    :root{
+      color-scheme:dark;
+      --bg:#070b16;
+      --text:#f4f6ff;
+      --muted:#a8b3d1;
+      --line:rgba(214,224,255,.14);
+      --accent:#8ea2ff;
+      --mint:#6ce5d3;
+      --good:#75d6a1;
+      --danger:#ff7b8a;
+      --mica:rgba(22,28,48,.78);
+      --mica-strong:rgba(18,24,42,.9);
+      --window:rgba(22,28,48,.97);
+      --window-inactive:rgba(18,24,42,.94);
+      --field:#0d1324;
+      --shadow:0 18px 50px rgba(0,0,0,.42),0 2px 8px rgba(0,0,0,.28);
+      --shadow-active:0 28px 80px rgba(0,0,0,.55),0 8px 24px rgba(0,0,0,.32);
+      --taskbar-h:52px;
+      --radius:12px;
+      --ease:cubic-bezier(.22,1,.36,1);
+      font-family:"Segoe UI",Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text)}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.desk-icon:focus-visible,.task-btn:focus-visible{
+      outline:2px solid var(--mint);outline-offset:2px
+    }
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .desktop{
+      position:relative;height:100%;isolation:isolate;
+      background:
+        radial-gradient(1100px 720px at 8% -8%,rgba(126,108,255,.55),transparent 58%),
+        radial-gradient(900px 640px at 96% 4%,rgba(46,196,182,.34),transparent 52%),
+        radial-gradient(820px 560px at 62% 108%,rgba(88,120,255,.28),transparent 58%),
+        linear-gradient(165deg,#152044 0%,#0b1228 46%,#070b16 100%);
+    }
+    .wallpaper-glow{position:absolute;inset:0;pointer-events:none;background:
+      radial-gradient(circle at 28% 36%,rgba(255,255,255,.08),transparent 26%),
+      radial-gradient(circle at 78% 62%,rgba(108,229,211,.12),transparent 24%)}
+    .desk-icons{
+      position:absolute;top:18px;left:16px;display:flex;flex-direction:column;gap:6px;z-index:1;
+      max-height:calc(100% - var(--taskbar-h) - 28px);overflow:auto;padding:4px
+    }
+    .desk-icon{
+      width:84px;border:0;background:transparent;color:var(--text);border-radius:10px;padding:8px 6px 7px;
+      display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center
+    }
+    .desk-icon:hover,.desk-icon:focus-visible{background:rgba(255,255,255,.08)}
+    .desk-icon .glyph{
+      width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+      background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 18px rgba(0,0,0,.22)
+    }
+    .desk-icon span{font-size:11px;line-height:1.25;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+    .windows{position:absolute;inset:0 0 var(--taskbar-h) 0;z-index:2;pointer-events:none}
+    .win{
+      position:absolute;pointer-events:auto;display:flex;flex-direction:column;min-width:280px;min-height:180px;
+      border-radius:var(--radius);overflow:hidden;border:1px solid rgba(214,224,255,.16);
+      background:var(--window-inactive);backdrop-filter:blur(28px) saturate(1.25);
+      box-shadow:var(--shadow);color:var(--text);
+      transition:left .28s var(--ease),top .28s var(--ease),width .28s var(--ease),height .28s var(--ease),
+        opacity .22s var(--ease),transform .28s var(--ease),box-shadow .2s ease,border-radius .2s ease,background .2s ease
+    }
+    .win.active{background:var(--window);box-shadow:var(--shadow-active);border-color:rgba(214,224,255,.22)}
+    .win.maximized,.win.snapped{border-radius:0}
+    .win.dragging,.win.resizing,.win.no-anim{transition:none}
+    .win.opening{animation:winOpen .32s var(--ease)}
+    .win.closing{animation:winClose .2s ease forwards;pointer-events:none}
+    .win.minimizing{transition:left .28s var(--ease),top .28s var(--ease),width .28s var(--ease),height .28s var(--ease),opacity .22s ease,transform .28s var(--ease)}
+    @keyframes winOpen{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}
+    @keyframes winClose{to{opacity:0;transform:scale(.94) translateY(8px)}}
+    .titlebar{
+      height:40px;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;user-select:none;
+      touch-action:none;flex:0 0 auto;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent)
+    }
+    .titlebar .app-ico{width:18px;text-align:center;font-size:13px}
+    .titlebar strong{flex:1;font-size:12px;font-weight:600;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .win-controls{display:flex;align-items:stretch;height:100%}
+    .win-btn{
+      width:46px;border:0;background:transparent;color:var(--muted);font-size:12px;display:grid;place-items:center;
+      transition:background .12s ease,color .12s ease
+    }
+    .win-btn:hover{background:rgba(255,255,255,.1);color:var(--text)}
+    .win-btn.close:hover{background:#c42b1c;color:#fff}
+    .win-body{flex:1;min-height:0;overflow:auto;padding:16px 16px 18px}
+    .resize{position:absolute;z-index:3}
+    .resize.n,.resize.s{left:8px;right:8px;height:8px}
+    .resize.e,.resize.w{top:8px;bottom:8px;width:8px}
+    .resize.n{top:-3px;cursor:ns-resize}.resize.s{bottom:-3px;cursor:ns-resize}
+    .resize.e{right:-3px;cursor:ew-resize}.resize.w{left:-3px;cursor:ew-resize}
+    .resize.ne,.resize.nw,.resize.se,.resize.sw{width:14px;height:14px}
+    .resize.ne{top:-4px;right:-4px;cursor:nesw-resize}
+    .resize.nw{top:-4px;left:-4px;cursor:nwse-resize}
+    .resize.se{bottom:-4px;right:-4px;cursor:nwse-resize}
+    .resize.sw{bottom:-4px;left:-4px;cursor:nesw-resize}
+    .win.maximized .resize,.win.snapped .resize.n,.win.snapped .resize.s{display:none}
+    .snap-preview{
+      position:absolute;z-index:8;pointer-events:none;border-radius:12px;
+      background:rgba(142,162,255,.18);border:1px solid rgba(180,196,255,.45);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.18);
+      backdrop-filter:blur(10px);opacity:0;transform:scale(.985);
+      transition:opacity .16s ease,transform .16s var(--ease),left .16s var(--ease),top .16s var(--ease),width .16s var(--ease),height .16s var(--ease)
+    }
+    .snap-preview.show{opacity:1;transform:none}
+    .snap-layouts{
+      position:absolute;z-index:30;width:min(320px,calc(100vw - 16px));padding:12px;
+      border-radius:12px;border:1px solid var(--line);background:var(--mica-strong);
+      backdrop-filter:blur(28px) saturate(1.3);box-shadow:var(--shadow-active);
+      display:none
+    }
+    .snap-layouts.open{display:block;animation:fly .18s var(--ease)}
+    .snap-layouts h2{margin:0 4px 8px;font-size:11px;color:var(--muted);font-weight:650;letter-spacing:.4px}
+    .layout-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .layout-card{
+      border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:8px;padding:7px;display:grid;gap:3px;min-height:68px
+    }
+    .layout-card:hover,.layout-card:focus-visible{border-color:rgba(142,162,255,.7);background:rgba(142,162,255,.1)}
+    .layout-card .zones{display:grid;gap:4px;height:50px}
+    .layout-card .zone{border:0;border-radius:4px;background:rgba(168,179,209,.34);padding:0;min-height:18px}
+    .layout-card .zone:hover,.layout-card .zone:focus-visible{background:var(--accent)}
+    .taskbar{
+      position:absolute;left:0;right:0;bottom:0;height:var(--taskbar-h);z-index:40;
+      display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 10px;
+      background:rgba(12,16,30,.78);backdrop-filter:blur(32px) saturate(1.4);
+      border-top:1px solid rgba(214,224,255,.14);
+      box-shadow:0 -10px 30px rgba(0,0,0,.18)
+    }
+    .task-left,.task-right{display:flex;align-items:center;gap:6px}
+    .task-right{justify-content:flex-end}
+    .task-center{display:flex;align-items:center;gap:4px;padding:4px;border-radius:12px}
+    .task-btn{
+      width:42px;height:40px;border:0;border-radius:8px;background:transparent;color:var(--text);
+      display:grid;place-items:center;position:relative;font-size:18px
+    }
+    .task-btn:hover,.task-btn[aria-expanded="true"]{background:rgba(255,255,255,.08)}
+    .task-btn .pip{
+      position:absolute;bottom:3px;left:50%;width:6px;height:3px;border-radius:99px;background:transparent;
+      transform:translateX(-50%);transition:width .18s var(--ease),background .18s ease
+    }
+    .task-btn.running .pip{background:rgba(168,179,209,.7);width:8px}
+    .task-btn.active .pip{background:var(--accent);width:16px}
+    .start-mark{
+      width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#101323;
+      background:linear-gradient(135deg,var(--mint),var(--accent))
+    }
+    .tray-btn{
+      min-width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--text);
+      display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;font-size:12px
+    }
+    .tray-btn:hover,.tray-btn[aria-expanded="true"]{background:rgba(255,255,255,.08)}
+    .clock-btn{flex-direction:column;align-items:flex-end;line-height:1.15;min-width:74px;font-size:11px}
+    .clock-btn small{color:var(--muted);font-size:10px}
+    .show-desk{width:10px;height:40px;border:0;border-left:1px solid var(--line);background:transparent;margin-left:4px;border-radius:0 6px 6px 0}
+    .show-desk:hover,.show-desk:focus-visible{background:rgba(142,162,255,.28)}
+    .flyout{
+      position:absolute;z-index:50;display:none;border:1px solid var(--line);background:var(--mica-strong);
+      backdrop-filter:blur(32px) saturate(1.35);box-shadow:var(--shadow-active);color:var(--text)
+    }
+    .flyout.open{display:flex;animation:fly .2s var(--ease)}
+    .start-menu.flyout.open{animation:startFly .2s var(--ease)}
+    @keyframes fly{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+    .start-menu{
+      left:50%;bottom:calc(var(--taskbar-h) + 10px);transform:translateX(-50%);
+      width:min(560px,calc(100vw - 20px));max-height:min(620px,calc(100vh - var(--taskbar-h) - 24px));
+      border-radius:16px;flex-direction:column;padding:18px 18px 12px
+    }
+    .start-menu.open{transform:translateX(-50%);animation:startFly .2s var(--ease)}
+    @keyframes startFly{from{opacity:0;transform:translateX(-50%) translateY(8px) scale(.98)}to{opacity:1;transform:translateX(-50%)}}
+    .start-search{
+      width:100%;border:1px solid var(--line);background:rgba(8,12,24,.45);color:var(--text);
+      border-radius:10px;padding:10px 12px;margin-bottom:14px
+    }
+    .start-label{font-size:12px;font-weight:650;margin:4px 2px 10px}
+    .start-apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow:auto}
+    .start-app{
+      border:0;background:transparent;color:var(--text);border-radius:10px;padding:10px 6px;
+      display:flex;flex-direction:column;align-items:center;gap:7px;min-height:84px
+    }
+    .start-app:hover,.start-app:focus-visible{background:rgba(255,255,255,.08)}
+    .start-app .glyph{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:18px}
+    .start-app span{font-size:11px;text-align:center;line-height:1.25}
+    .start-foot{
+      display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:10px;
+      border-top:1px solid var(--line);color:var(--muted);font-size:11px
+    }
+    .quick{
+      right:10px;bottom:calc(var(--taskbar-h) + 10px);width:min(340px,calc(100vw - 20px));
+      border-radius:16px;flex-direction:column;padding:14px
+    }
+    .quick h2{margin:0 0 10px;font-size:13px}
+    .qs-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .qs-tile{
+      border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:10px;
+      min-height:64px;padding:10px;text-align:left
+    }
+    .qs-tile[aria-pressed="true"]{background:rgba(142,162,255,.22);border-color:rgba(142,162,255,.5)}
+    .qs-tile strong{display:block;font-size:12px;margin-bottom:4px}
+    .qs-tile span{color:var(--muted);font-size:10px}
+    .qs-note{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+    .alt-tab{
+      position:absolute;inset:0;z-index:60;display:none;place-items:center;background:rgba(4,6,14,.38);backdrop-filter:blur(8px)
+    }
+    .alt-tab.open{display:grid}
+    .alt-tab-panel{
+      min-width:min(520px,calc(100vw - 32px));padding:16px;border-radius:16px;border:1px solid var(--line);
+      background:var(--mica-strong);box-shadow:var(--shadow-active)
+    }
+    .alt-tab-panel h2{margin:0 0 12px;font-size:13px}
+    .alt-tab-list{display:flex;gap:8px;flex-wrap:wrap}
+    .alt-tab-item{
+      width:108px;border:1px solid transparent;background:rgba(255,255,255,.04);color:var(--text);
+      border-radius:10px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:8px
+    }
+    .alt-tab-item.selected,.alt-tab-item:hover{border-color:rgba(142,162,255,.7);background:rgba(142,162,255,.14)}
+    .muted,.small{color:var(--muted);font-size:12px;line-height:1.55}
+    .small{font-size:11px}
+    .primary,.secondary{border-radius:8px;padding:9px 13px;border:1px solid transparent;font-weight:650;font-size:12px}
+    .primary{background:var(--accent);color:#12162a}
+    .secondary{background:rgba(255,255,255,.04);color:var(--text);border-color:var(--line)}
+    .primary:hover,.secondary:hover{filter:brightness(1.08)}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+    .notearea{width:100%;min-height:180px;resize:vertical;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px;line-height:1.5}
+    .calcdisplay{width:100%;background:var(--field);border:1px solid var(--line);border-radius:11px;padding:16px;font-size:26px;text-align:right;color:var(--text);margin-bottom:11px;overflow:hidden}
+    .calcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+    .calcgrid button{padding:13px 7px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text)}
+    .calcgrid .op{color:var(--mint)}
+    .settingrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+    .clock-face{text-align:center;padding:22px 8px}
+    .clock-face .time{font-size:clamp(38px,8vw,56px);font-weight:750;letter-spacing:-2px}
+    .banner{border:1px solid rgba(255,190,90,.25);background:rgba(255,190,90,.07);border-radius:11px;padding:13px;margin-bottom:13px}
+    .banner strong{color:#ffd18a}
+    .light{
+      color-scheme:light;--bg:#d9e3f5;--text:#1a2238;--muted:#5b6784;--line:rgba(38,51,88,.14);
+      --mica:rgba(246,248,255,.7);--mica-strong:rgba(248,250,255,.86);      --window:rgba(255,255,255,.96);
+      --window-inactive:rgba(244,247,255,.92);--field:#f4f6fc;--shadow:0 16px 40px rgba(40,55,90,.16);
+      --shadow-active:0 24px 60px rgba(40,55,90,.22)
+    }
+    .light .desktop{
+      background:
+        radial-gradient(1100px 720px at 8% -8%,rgba(126,146,255,.48),transparent 58%),
+        radial-gradient(900px 640px at 96% 4%,rgba(80,196,186,.32),transparent 52%),
+        linear-gradient(165deg,#eef3ff 0%,#dce6f8 50%,#d3def2 100%)
+    }
+    .light .taskbar,.light .flyout,.light .snap-layouts,.light .alt-tab-panel{background:rgba(248,250,255,.78)}
+    .light .win-btn:hover,.light .task-btn:hover,.light .tray-btn:hover,.light .desk-icon:hover,.light .start-app:hover{background:rgba(20,30,60,.06)}
+    .light .desk-icon{color:#1a2238}
+    .light .desk-icon span{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+    .light .desk-icon .glyph{background:rgba(255,255,255,.78);border-color:rgba(38,51,88,.14);box-shadow:0 8px 18px rgba(40,55,90,.12)}
+    .light .win{border-color:rgba(38,51,88,.14)}
+    .light .notearea,.light .calcdisplay,.light .start-search{background:#f4f6fc;color:#1a2238}
+    .light .calcgrid button{background:#eef1f8;color:#1a2238}
+    .light .primary{color:#12162a}
+    @media (max-width:760px){
+      :root{--taskbar-h:58px}
+      .desk-icons{flex-direction:row;flex-wrap:wrap;width:calc(100% - 20px);max-height:none}
+      .desk-icon{width:76px}
+      .win{min-width:0;border-radius:0}
+      .win .resize{display:none}
+      .start-apps{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .start-menu{width:calc(100vw - 12px);bottom:calc(var(--taskbar-h) + 6px)}
+      .task-center{max-width:58vw;overflow-x:auto}
+      .clock-btn{min-width:64px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    }
   </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><div class="mark" aria-hidden="true">L</div><div>LIGHTING OS<small>V1 · WEB & WINDOWS DESKTOP</small></div></div>
-  <div class="topright"><span id="topClock">--:--</span><span class="pill">PREVIEW BUILD</span></div>
-</header>
-<div class="layout">
-  <nav class="sidebar" aria-label="Main navigation">
-    <div class="side-label">Workspace</div>
-    <button class="navbtn active" data-target="home"><span class="ico">⌂</span>Home</button>
-    <button class="navbtn" data-target="apps"><span class="ico">▦</span>Applications</button>
-    <button class="navbtn" data-app="notes"><span class="ico">▤</span>Notes</button>
-    <button class="navbtn" data-app="settings"><span class="ico">⚙</span>Settings</button>
-    <div class="sidenote">Lighting OS is a browser-based prototype. It does not replace or control your device's operating system.</div>
-  </nav>
-  <main id="home">
-    <section class="welcome"><div><div class="eyebrow">A calmer digital workspace</div><h1>Your space. Your flow.</h1><p class="sub">Welcome to Lighting OS — a simple, responsive workspace concept built to make everyday tools feel clear and easy to use.</p></div><div class="datecard"><strong id="dateDay">Today</strong><span id="dateFull">Your local date</span></div></section>
-    <section class="hero"><h2>A fresh start, all in one place.</h2><p>Explore the first Lighting OS browser preview. Open a tool, try the controls and share feedback about what would make this workspace more useful.</p><div class="actions"><button class="primary" data-app="apps">Explore applications ↗</button><button class="secondary" data-app="about">About this preview</button></div></section>
-    <div class="sectionhead" id="apps"><h2>Applications</h2><span>Choose a tool to open</span></div>
-    <section class="apps" aria-label="Applications">
-      <button class="app" data-app="notes"><span class="appicon">✎</span><strong>Notes</strong><p>Write a note and save it in this browser.</p></button>
-      <button class="app" data-app="calculator"><span class="appicon">＋</span><strong>Calculator</strong><p>Perform basic everyday calculations.</p></button>
-      <button class="app" data-app="clock"><span class="appicon">◷</span><strong>Clock</strong><p>See your current local time and date.</p></button>
-      <button class="app" data-app="settings"><span class="appicon">⚙</span><strong>Settings</strong><p>Choose a theme for this workspace.</p></button>
-      <button class="app" data-app="security"><span class="appicon">◇</span><strong>Security Center</strong><p>Read the demo's safety boundaries.</p></button>
-      <button class="app" data-app="about"><span class="appicon">✧</span><strong>About Lighting OS</strong><p>Read the V1 project status and roadmap.</p></button>
-    </section>
-    <section class="bottom">
-      <div class="infocard"><h3>Workspace overview</h3><div class="inforow"><span>Product status</span><strong><span class="dot"></span>Prototype</strong></div><div class="inforow"><span>Environment</span><strong>Browser preview</strong></div><div class="inforow"><span>External services</span><strong>Not connected</strong></div></div>
-      <div class="infocard"><h3>Build note</h3><p class="small">This preview uses local HTML, CSS and JavaScript. Notes and theme preferences stay in this browser. No account, analytics or remote service is connected.</p></div>
-    </section>
-  </main>
-</div>
-<footer>Lighting OS V1.1 · Web and Windows desktop app · Runs on Windows; does not replace Windows</footer>
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="windowTitle">
-  <section class="window"><div class="windowhead"><strong id="windowTitle">Application</strong><button class="close" id="closeWindow" aria-label="Close application">×</button></div><div class="windowbody" id="windowBody"></div></section>
-</div>
-<script>
-'use strict';
-const overlay=document.getElementById('overlay'),windowTitle=document.getElementById('windowTitle'),windowBody=document.getElementById('windowBody');
-const notesKey='lighting-os-v1-notes',themeKey='lighting-os-v1-theme';
-let calcCurrent='0',calcStored=null,calcOperator=null,calcFresh=false,lastTrigger=null;
-function updateTime(){const now=new Date();document.getElementById('topClock').textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit'}).format(now);document.getElementById('dateDay').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long'}).format(now);document.getElementById('dateFull').textContent=new Intl.DateTimeFormat(undefined,{month:'long',day:'numeric',year:'numeric'}).format(now)}
-updateTime();window.setInterval(updateTime,15000);
-function applyTheme(theme){document.body.classList.toggle('light',theme==='light');try{localStorage.setItem(themeKey,theme)}catch(_){/* Browser storage may be disabled. */}}
-try{applyTheme(localStorage.getItem(themeKey)||'dark')}catch(_){applyTheme('dark')}
-function openWindow(title,html){windowTitle.textContent=title;windowBody.innerHTML=html;overlay.classList.add('open');document.getElementById('closeWindow').focus()}
-function closeWindow(){overlay.classList.remove('open');windowBody.innerHTML='';if(lastTrigger&&lastTrigger.isConnected)lastTrigger.focus();lastTrigger=null}
-document.getElementById('closeWindow').addEventListener('click',closeWindow);
-overlay.addEventListener('click',event=>{if(event.target===overlay)closeWindow()});
-document.addEventListener('keydown',event=>{
- if(!overlay.classList.contains('open'))return;
- if(event.key==='Escape'){closeWindow();return}
- if(event.key!=='Tab')return;
- const items=Array.from(overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),a[href]')).filter(item=>item.offsetWidth||item.offsetHeight||item===document.activeElement);
- if(!items.length){event.preventDefault();return}
- const first=items[0],last=items[items.length-1];
- if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
- else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
-});
-function openApp(app){
- lastTrigger=document.activeElement;
- if(app==='apps'){document.getElementById('apps').scrollIntoView({behavior:'smooth'});return}
- if(app==='notes'){
-  let saved='';try{saved=localStorage.getItem(notesKey)||''}catch(_){}
-  openWindow('Notes','<p class="small">Your note is saved only in this browser on this device. Do not use this demo for passwords or sensitive information.</p><textarea class="notearea" id="noteInput" maxlength="5000" aria-label="Your note" placeholder="Write an idea, reminder or feature request…"></textarea><div class="actions"><button class="primary" id="saveNote">Save note</button><button class="secondary" id="clearNote" type="button">Clear</button><span class="small" id="noteStatus" role="status" aria-live="polite"></span></div>');
-  const input=document.getElementById('noteInput');input.value=saved;
-  document.getElementById('saveNote').addEventListener('click',()=>{try{localStorage.setItem(notesKey,input.value);document.getElementById('noteStatus').textContent='Saved in this browser.'}catch(_){document.getElementById('noteStatus').textContent='Storage unavailable. Copy your note before closing.'}});
-  document.getElementById('clearNote').addEventListener('click',()=>{input.value='';try{localStorage.removeItem(notesKey);document.getElementById('noteStatus').textContent='Note cleared.'}catch(_){document.getElementById('noteStatus').textContent='Storage unavailable. Clear your note manually.'}input.focus()});
- }else if(app==='calculator'){
-  calcCurrent='0';calcStored=null;calcOperator=null;calcFresh=false;
-  openWindow('Calculator','<div class="calcdisplay" id="calcDisplay" aria-live="polite">0</div><div class="calcgrid">'+['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','C','+','±','⌫','='].map(key=>'<button class="'+(['÷','×','−','+','='].includes(key)?'op':'')+'" data-calc="'+key+'">'+key+'</button>').join('')+'</div>');
-  windowBody.querySelectorAll('[data-calc]').forEach(button=>button.addEventListener('click',()=>calcPress(button.dataset.calc)));
-  windowBody.addEventListener('keydown',event=>{
-   const keyMap={'*':'×','/':'÷','-':'−','+':'+','Enter':'=','Backspace':'⌫'};
-   const key=keyMap[event.key]||event.key;
-   if(/^[0-9.]$/.test(key)||['+','−','×','÷','=','⌫'].includes(key)||event.key.toLowerCase()==='c'){
-    event.preventDefault();calcPress(event.key.toLowerCase()==='c'?'C':key);
-   }
+  <div class="desktop" id="desktop">
+    <div class="wallpaper-glow" aria-hidden="true"></div>
+    <nav class="desk-icons" id="deskIcons" aria-label="Desktop applications"></nav>
+    <div class="windows" id="windows"></div>
+    <div class="snap-preview" id="snapPreview" hidden></div>
+    <div class="snap-layouts" id="snapLayouts" role="dialog" aria-label="Snap layouts" hidden>
+      <h2>Snap layouts</h2>
+      <div class="layout-grid" id="layoutGrid"></div>
+    </div>
+    <div class="alt-tab" id="altTab" hidden>
+      <div class="alt-tab-panel" role="dialog" aria-modal="true" aria-labelledby="altTabTitle">
+        <h2 id="altTabTitle">Switch windows</h2>
+        <div class="alt-tab-list" id="altTabList"></div>
+      </div>
+    </div>
+    <div class="flyout start-menu" id="startMenu" role="dialog" aria-modal="true" aria-labelledby="startTitle" hidden>
+      <h2 class="sr-only" id="startTitle">Start</h2>
+      <input class="start-search" id="startSearch" type="search" placeholder="Search apps" aria-label="Search apps">
+      <div class="start-label">Pinned</div>
+      <div class="start-apps" id="startApps"></div>
+      <div class="start-foot">
+        <span>Lighting OS V1.2 · Preview</span>
+        <button class="secondary" type="button" data-open="about">About</button>
+      </div>
+    </div>
+    <div class="flyout quick" id="quickSettings" role="dialog" aria-modal="true" aria-labelledby="quickTitle" hidden>
+      <h2 id="quickTitle">Quick settings</h2>
+      <div class="qs-grid">
+        <button class="qs-tile" type="button" id="themeTile" aria-pressed="false"><strong>Theme</strong><span id="themeTileState">Dark</span></button>
+        <button class="qs-tile" type="button" data-open="settings"><strong>Settings</strong><span>Appearance and storage</span></button>
+        <button class="qs-tile" type="button" data-open="security"><strong>Security</strong><span>Demo boundaries</span></button>
+        <button class="qs-tile" type="button" data-open="clock"><strong>Clock</strong><span>Local time</span></button>
+      </div>
+      <p class="qs-note">These controls stay on this device. Lighting OS does not connect to networks, accounts, or system settings on your computer.</p>
+    </div>
+    <footer class="taskbar" aria-label="Taskbar">
+      <div class="task-left"></div>
+      <div class="task-center" id="taskCenter">
+        <button class="task-btn" id="startBtn" type="button" aria-label="Start" aria-haspopup="dialog" aria-expanded="false" aria-controls="startMenu">
+          <span class="start-mark" aria-hidden="true">L</span>
+        </button>
+        <div id="taskApps" style="display:flex;gap:4px"></div>
+      </div>
+      <div class="task-right">
+        <button class="tray-btn" id="quickBtn" type="button" aria-label="Quick settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="quickSettings">▴</button>
+        <button class="tray-btn clock-btn" id="clockBtn" type="button" aria-label="Open clock and calendar">
+          <span id="taskTime">--:--</span>
+          <small id="taskDate">Date</small>
+        </button>
+        <button class="show-desk" id="showDesktop" type="button" aria-label="Show desktop"></button>
+      </div>
+    </footer>
+    <div class="sr-only" id="live" role="status" aria-live="polite"></div>
+  </div>
+  <script>
+  'use strict';
+  const APPS = [
+    {id:'notes', title:'Notes', icon:'✎', w:540, h:460},
+    {id:'calculator', title:'Calculator', icon:'＋', w:320, h:470},
+    {id:'clock', title:'Clock', icon:'◷', w:400, h:300},
+    {id:'settings', title:'Settings', icon:'⚙', w:500, h:360},
+    {id:'security', title:'Security Center', icon:'◇', w:540, h:460},
+    {id:'about', title:'About Lighting OS', icon:'✧', w:520, h:460}
+  ];
+  const SNAP_LAYOUTS = [
+    {id:'half', areas:'1fr 1fr', zones:[{x:0,y:0,w:.5,h:1,label:'Left half'},{x:.5,y:0,w:.5,h:1,label:'Right half'}]},
+    {id:'wide-left', areas:'1.5fr 1fr', zones:[{x:0,y:0,w:.6,h:1,label:'Left 60%'},{x:.6,y:0,w:.4,h:1,label:'Right 40%'}]},
+    {id:'wide-right', areas:'1fr 1.5fr', zones:[{x:0,y:0,w:.4,h:1,label:'Left 40%'},{x:.4,y:0,w:.6,h:1,label:'Right 60%'}]},
+    {id:'thirds', areas:'1fr 1fr 1fr', zones:[{x:0,y:0,w:1/3,h:1,label:'Left third'},{x:1/3,y:0,w:1/3,h:1,label:'Middle third'},{x:2/3,y:0,w:1/3,h:1,label:'Right third'}]},
+    {id:'quad', areas:'1fr 1fr', rows:'1fr 1fr', zones:[{x:0,y:0,w:.5,h:.5,label:'Top left'},{x:.5,y:0,w:.5,h:.5,label:'Top right'},{x:0,y:.5,w:.5,h:.5,label:'Bottom left'},{x:.5,y:.5,w:.5,h:.5,label:'Bottom right'}]},
+    {id:'stack', areas:'1fr 1fr', rows:'1fr 1fr', zones:[{x:0,y:0,w:.5,h:1,label:'Left half'},{x:.5,y:0,w:.5,h:.5,label:'Top right'},{x:.5,y:.5,w:.5,h:.5,label:'Bottom right'}]}
+  ];
+  const notesKey = 'lighting-os-v1-notes';
+  const themeKey = 'lighting-os-v1-theme';
+  const desktop = document.getElementById('desktop');
+  const windowsEl = document.getElementById('windows');
+  const snapPreview = document.getElementById('snapPreview');
+  const snapLayouts = document.getElementById('snapLayouts');
+  const startMenu = document.getElementById('startMenu');
+  const quickSettings = document.getElementById('quickSettings');
+  const altTab = document.getElementById('altTab');
+  const live = document.getElementById('live');
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = () => window.matchMedia('(max-width:760px)').matches;
+  const state = {windows:[], z:20, focusId:null, drag:null, snap:null, layoutWin:null, layoutTimer:0, cascade:0, altIndex:0, lastTrigger:null};
+  const appById = id => APPS.find(app => app.id === id);
+
+  function announce(text){ live.textContent = text; }
+  function workArea(){
+    const taskbar = document.querySelector('.taskbar').offsetHeight;
+    return {x:0, y:0, w:window.innerWidth, h:window.innerHeight - taskbar};
+  }
+  function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+  function readStore(key, fallback){ try { return localStorage.getItem(key) ?? fallback; } catch(_) { return fallback; } }
+  function writeStore(key, value){ try { localStorage.setItem(key, value); return true; } catch(_) { return false; } }
+
+  function applyTheme(theme){
+    document.body.classList.toggle('light', theme === 'light');
+    document.getElementById('themeTile').setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+    document.getElementById('themeTileState').textContent = theme === 'light' ? 'Light' : 'Dark';
+    const select = document.getElementById('themeSelect');
+    if (select) select.value = theme;
+    writeStore(themeKey, theme);
+  }
+  applyTheme(readStore(themeKey, 'dark') === 'light' ? 'light' : 'dark');
+
+  function updateClock(){
+    const now = new Date();
+    document.getElementById('taskTime').textContent = new Intl.DateTimeFormat(undefined, {hour:'2-digit', minute:'2-digit'}).format(now);
+    document.getElementById('taskDate').textContent = new Intl.DateTimeFormat(undefined, {month:'short', day:'numeric'}).format(now);
+    document.querySelectorAll('[data-clock-face]').forEach(face => {
+      face.querySelector('.time').textContent = new Intl.DateTimeFormat(undefined, {hour:'2-digit', minute:'2-digit', second:'2-digit'}).format(now);
+      face.querySelector('.date').textContent = new Intl.DateTimeFormat(undefined, {weekday:'long', month:'long', day:'numeric', year:'numeric'}).format(now);
+    });
+  }
+  updateClock();
+  window.setInterval(updateClock, 1000);
+
+  function renderLaunchers(){
+    const desk = document.getElementById('deskIcons');
+    const start = document.getElementById('startApps');
+    desk.innerHTML = APPS.map(app => `<button class="desk-icon" type="button" data-open="${app.id}"><span class="glyph" aria-hidden="true">${app.icon}</span><span>${app.title}</span></button>`).join('');
+    start.innerHTML = APPS.map(app => `<button class="start-app" type="button" data-open="${app.id}" data-title="${app.title.toLowerCase()}"><span class="glyph" aria-hidden="true">${app.icon}</span><span>${app.title}</span></button>`).join('');
+  }
+  renderLaunchers();
+
+  function renderLayouts(){
+    document.getElementById('layoutGrid').innerHTML = SNAP_LAYOUTS.map(layout => {
+      const style = `grid-template-columns:${layout.areas};${layout.rows ? `grid-template-rows:${layout.rows}` : ''}`;
+      const zones = layout.zones.map((zone, index) => {
+        const span = layout.id === 'stack' && index === 0 ? 'grid-row:1 / span 2' : '';
+        return `<button class="zone" type="button" data-layout="${layout.id}" data-zone="${index}" aria-label="${zone.label}" style="${span}"></button>`;
+      }).join('');
+      return `<div class="layout-card"><div class="zones" style="${style}">${zones}</div></div>`;
+    }).join('');
+  }
+  renderLayouts();
+
+  function winById(id){ return state.windows.find(win => win.id === id); }
+  function focusedWin(){ return winById(state.focusId); }
+  function visibleWindows(){ return state.windows.filter(win => !win.minimized); }
+
+  function setBounds(win, bounds, animate){
+    win.x = bounds.x; win.y = bounds.y; win.w = bounds.w; win.h = bounds.h;
+    if (!animate || reduceMotion()) win.el.classList.add('no-anim');
+    win.el.style.left = win.x + 'px';
+    win.el.style.top = win.y + 'px';
+    win.el.style.width = win.w + 'px';
+    win.el.style.height = win.h + 'px';
+    if (!animate || reduceMotion()) requestAnimationFrame(() => win.el.classList.remove('no-anim'));
+  }
+
+  function rememberRestore(win){
+    if (!win.maximized && !win.snap) win.restore = {x:win.x, y:win.y, w:win.w, h:win.h};
+  }
+
+  function applySnapRect(win, rect, snapId){
+    rememberRestore(win);
+    win.snap = snapId;
+    win.maximized = snapId === 'max';
+    win.el.classList.toggle('maximized', win.maximized);
+    win.el.classList.toggle('snapped', !!win.snap && !win.maximized);
+    setBounds(win, rect, true);
+    updateMaxButton(win);
+    announce(win.maximized ? win.title + ' maximized' : win.title + ' snapped');
+  }
+
+  function zoneRect(zone){
+    const area = workArea();
+    return {x: Math.round(area.x + zone.x * area.w), y: Math.round(area.y + zone.y * area.h), w: Math.round(zone.w * area.w), h: Math.round(zone.h * area.h)};
+  }
+
+  function snapWindow(win, snapId){
+    const area = workArea();
+    const map = {
+      left:{x:0,y:0,w:.5,h:1}, right:{x:.5,y:0,w:.5,h:1},
+      tl:{x:0,y:0,w:.5,h:.5}, tr:{x:.5,y:0,w:.5,h:.5},
+      bl:{x:0,y:.5,w:.5,h:.5}, br:{x:.5,y:.5,w:.5,h:.5},
+      max:{x:0,y:0,w:1,h:1}
+    };
+    if (snapId === 'max' || isMobile()) {
+      applySnapRect(win, {x:area.x, y:area.y, w:area.w, h:area.h}, 'max');
+      return;
+    }
+    applySnapRect(win, zoneRect(map[snapId]), snapId);
+  }
+
+  function restoreWindow(win, animate){
+    const area = workArea();
+    const restore = win.restore || {x:80, y:60, w:Math.min(win.w, area.w - 40), h:Math.min(win.h, area.h - 40)};
+    win.snap = null;
+    win.maximized = false;
+    win.el.classList.remove('maximized', 'snapped');
+    setBounds(win, {
+      x: clamp(restore.x, 0, Math.max(0, area.w - 120)),
+      y: clamp(restore.y, 0, Math.max(0, area.h - 80)),
+      w: clamp(restore.w, 280, area.w),
+      h: clamp(restore.h, 180, area.h)
+    }, animate);
+    updateMaxButton(win);
+  }
+
+  function updateMaxButton(win){
+    const btn = win.el.querySelector('[data-act="max"]');
+    btn.textContent = win.maximized ? '❐' : '☐';
+    btn.setAttribute('aria-label', win.maximized ? 'Restore' : 'Maximize');
+  }
+
+  function bringToFront(win){
+    state.z += 1;
+    win.z = state.z;
+    win.el.style.zIndex = String(win.z);
+    state.windows.forEach(item => item.el.classList.toggle('active', item.id === win.id));
+    state.focusId = win.id;
+    renderTaskbar();
+  }
+
+  function focusWindow(win){
+    if (!win) return;
+    if (win.minimized) unminimize(win);
+    bringToFront(win);
+    const first = win.el.querySelector('.win-body button, .win-body textarea, .win-body input, .win-body select') || win.el.querySelector('.win-btn');
+    if (first) first.focus();
+  }
+
+  function renderTaskbar(){
+    const host = document.getElementById('taskApps');
+    host.innerHTML = state.windows.map(win => {
+      const app = appById(win.appId);
+      const active = state.focusId === win.id && !win.minimized;
+      return `<button class="task-btn${win.minimized ? '' : ' running'}${active ? ' active' : ''}" type="button" data-task="${win.id}" aria-label="${win.title}${win.minimized ? ', minimized' : active ? ', active' : ''}"><span aria-hidden="true">${app.icon}</span><span class="pip"></span></button>`;
+    }).join('');
+  }
+
+  function hideFlyouts(){
+    [startMenu, quickSettings, snapLayouts].forEach(el => { el.classList.remove('open'); el.hidden = true; });
+    document.getElementById('startBtn').setAttribute('aria-expanded', 'false');
+    document.getElementById('quickBtn').setAttribute('aria-expanded', 'false');
+    state.layoutWin = null;
+  }
+
+  function toggleFlyout(el, button){
+    const open = !el.classList.contains('open');
+    hideFlyouts();
+    if (open) {
+      el.hidden = false;
+      el.classList.add('open');
+      button.setAttribute('aria-expanded', 'true');
+      const focusable = el.querySelector('input, button');
+      if (focusable) focusable.focus();
+    }
+  }
+
+  function appMarkup(appId){
+    if (appId === 'notes') {
+      return '<p class="small">Your note is saved only in this browser on this device. Do not use this demo for passwords or sensitive information.</p><textarea class="notearea" maxlength="5000" aria-label="Your note" placeholder="Write an idea, reminder or feature request…"></textarea><div class="actions"><button class="primary" data-note="save" type="button">Save note</button><button class="secondary" data-note="clear" type="button">Clear</button><span class="small" data-note="status" role="status" aria-live="polite"></span></div>';
+    }
+    if (appId === 'calculator') {
+      return '<div class="calcdisplay" data-calc-display aria-live="polite">0</div><div class="calcgrid">' + ['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','C','+','±','⌫','='].map(key => '<button class="' + (['÷','×','−','+','='].includes(key) ? 'op' : '') + '" data-calc="' + key + '" type="button">' + key + '</button>').join('') + '</div>';
+    }
+    if (appId === 'clock') {
+      return '<div class="clock-face" data-clock-face><div class="time">--:--:--</div><p class="muted date"></p><p class="small">Time is provided by your device’s local clock.</p></div>';
+    }
+    if (appId === 'settings') {
+      const current = document.body.classList.contains('light') ? 'light' : 'dark';
+      return '<div class="settingrow"><div><strong>Appearance</strong><div class="small">Choose the workspace theme.</div></div><select id="themeSelect" aria-label="Theme" style="background:var(--field);color:var(--text);border:1px solid var(--line);padding:8px;border-radius:8px"><option value="dark"' + (current === 'dark' ? ' selected' : '') + '>Dark</option><option value="light"' + (current === 'light' ? ' selected' : '') + '>Light</option></select></div><div class="settingrow"><div><strong>Data storage</strong><div class="small">Notes and preferences use this browser’s local storage.</div></div><span class="small">On-device</span></div><p class="small">This prototype does not create accounts, sync data or connect to external services.</p><p class="small">Keyboard: Alt+Tab switches windows. Ctrl+Alt+Arrow keys snap the focused window. Escape closes menus, then the focused window.</p>';
+    }
+    if (appId === 'security') {
+      return '<div class="banner"><strong>Demonstration only</strong><p class="small">This screen does not scan your device, detect threats, run antivirus checks or control your firewall.</p></div><h3 style="font-size:14px">What this prototype does</h3><p class="small">It displays an informational interface only. No security protection is provided by this browser demo.</p><h3 style="font-size:14px">Before a real security feature ships</h3><p class="small">It needs a defined technical design, appropriate permissions, independent testing and accurate documentation. We will not show fake protection results.</p>';
+    }
+    return '<h3 style="margin-top:0">A workspace prototype in development.</h3><p class="small">Lighting OS is a workspace app available as a browser preview and as a Windows desktop app. The Windows build runs on top of Windows; it does not replace Windows or boot independently.</p><h3 style="font-size:13px">V1 goals</h3><ul class="small" style="line-height:1.9;padding-left:20px"><li>Responsive layout for phones and computers</li><li>Working basic applications</li><li>Clear privacy and security boundaries</li><li>Reliable hosting and documentation</li><li>Feedback-led improvements</li></ul><p class="small">This preview adds a desktop shell with movable windows, snapping, and a centered taskbar. Notes and theme preferences still stay in this browser.</p>';
+  }
+
+  function bindApp(win){
+    const body = win.el.querySelector('.win-body');
+    if (win.appId === 'notes') {
+      const input = body.querySelector('textarea');
+      const status = body.querySelector('[data-note="status"]');
+      input.value = readStore(notesKey, '');
+      body.querySelector('[data-note="save"]').addEventListener('click', () => {
+        status.textContent = writeStore(notesKey, input.value) ? 'Saved in this browser.' : 'Storage unavailable. Copy your note before closing.';
+      });
+      body.querySelector('[data-note="clear"]').addEventListener('click', () => {
+        input.value = '';
+        let cleared = false;
+        try { localStorage.removeItem(notesKey); cleared = true; } catch(_) { cleared = writeStore(notesKey, ''); }
+        status.textContent = cleared ? 'Note cleared.' : 'Storage unavailable. Clear your note manually.';
+        input.focus();
+      });
+    } else if (win.appId === 'calculator') {
+      win.calc = {current:'0', stored:null, operator:null, fresh:false};
+      const press = key => calcPress(win, key);
+      body.querySelectorAll('[data-calc]').forEach(button => button.addEventListener('click', () => press(button.dataset.calc)));
+      win.el.addEventListener('keydown', event => {
+        if (state.focusId !== win.id) return;
+        const keyMap = {'*':'×','/':'÷','-':'−','+':'+','Enter':'=','Backspace':'⌫'};
+        const key = keyMap[event.key] || event.key;
+        if (/^[0-9.]$/.test(key) || ['+','−','×','÷','=','⌫'].includes(key) || event.key.toLowerCase() === 'c') {
+          event.preventDefault();
+          press(event.key.toLowerCase() === 'c' ? 'C' : key);
+        }
+      });
+    } else if (win.appId === 'settings') {
+      body.querySelector('#themeSelect').addEventListener('change', event => applyTheme(event.target.value));
+    } else if (win.appId === 'clock') {
+      updateClock();
+    }
+  }
+
+  function calcPress(win, key){
+    const display = win.el.querySelector('[data-calc-display]');
+    if (!display || !win.calc) return;
+    const calc = win.calc;
+    if (key === 'C') { calc.current = '0'; calc.stored = null; calc.operator = null; calc.fresh = false; }
+    else if (key === '⌫') { calc.current = calc.current.length > 1 ? calc.current.slice(0, -1) : '0'; }
+    else if (key === '±') { if (calc.current !== '0') calc.current = String(Number(calc.current) * -1); }
+    else if (['+','−','×','÷'].includes(key)) { calc.stored = Number(calc.current); calc.operator = key; calc.fresh = true; }
+    else if (key === '=') {
+      if (calc.stored !== null && calc.operator) {
+        const right = Number(calc.current);
+        let answer;
+        if (calc.operator === '+') answer = calc.stored + right;
+        if (calc.operator === '−') answer = calc.stored - right;
+        if (calc.operator === '×') answer = calc.stored * right;
+        if (calc.operator === '÷') answer = right === 0 ? NaN : calc.stored / right;
+        calc.current = Number.isFinite(answer) ? String(Number(answer.toPrecision(10))) : 'Error';
+        calc.stored = null; calc.operator = null; calc.fresh = true;
+      }
+    } else if (key === '.') {
+      if (calc.fresh) { calc.current = '0'; calc.fresh = false; }
+      if (!calc.current.includes('.')) calc.current += '.';
+    } else if (/^\d$/.test(key)) {
+      if (calc.fresh || calc.current === '0' || calc.current === 'Error') { calc.current = key; calc.fresh = false; }
+      else if (calc.current.length < 14) calc.current += key;
+    }
+    display.textContent = calc.current;
+  }
+
+  function createWindowEl(win){
+    const el = document.createElement('section');
+    el.className = 'win opening';
+    el.tabIndex = -1;
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'false');
+    el.setAttribute('aria-labelledby', win.id + '-title');
+    el.dataset.win = win.id;
+    el.innerHTML = `
+      <div class="titlebar">
+        <span class="app-ico" aria-hidden="true">${appById(win.appId).icon}</span>
+        <strong id="${win.id}-title">${win.title}</strong>
+        <div class="win-controls">
+          <button class="win-btn" type="button" data-act="min" aria-label="Minimize">—</button>
+          <button class="win-btn" type="button" data-act="max" aria-label="Maximize">☐</button>
+          <button class="win-btn close" type="button" data-act="close" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="win-body">${appMarkup(win.appId)}</div>
+      ${['n','s','e','w','ne','nw','se','sw'].map(dir => `<div class="resize ${dir}" data-resize="${dir}"></div>`).join('')}
+    `;
+    el.addEventListener('pointerdown', () => { hideFlyouts(); bringToFront(win); });
+    el.querySelector('.titlebar').addEventListener('pointerdown', event => startDrag(event, win));
+    el.querySelector('.titlebar').addEventListener('dblclick', event => {
+      if (event.target.closest('.win-btn')) return;
+      toggleMaximize(win);
+    });
+    el.querySelector('[data-act="min"]').addEventListener('click', () => minimize(win));
+    el.querySelector('[data-act="close"]').addEventListener('click', () => closeWin(win));
+    const maxBtn = el.querySelector('[data-act="max"]');
+    maxBtn.addEventListener('click', () => toggleMaximize(win));
+    maxBtn.addEventListener('pointerenter', () => scheduleLayouts(win, maxBtn));
+    maxBtn.addEventListener('pointerleave', () => delayHideLayouts());
+    el.querySelectorAll('[data-resize]').forEach(handle => handle.addEventListener('pointerdown', event => startResize(event, win, handle.dataset.resize)));
+    windowsEl.appendChild(el);
+    win.el = el;
+    bindApp(win);
+    window.setTimeout(() => el.classList.remove('opening'), 340);
+  }
+
+  function openApp(appId, trigger){
+    const app = appById(appId);
+    if (!app) return;
+    hideFlyouts();
+    state.lastTrigger = trigger || document.activeElement;
+    const existing = state.windows.find(win => win.appId === appId);
+    if (existing) { focusWindow(existing); announce(app.title + ' focused'); return; }
+    const area = workArea();
+    const offset = (state.cascade++ % 6) * 24;
+    const w = Math.min(app.w, area.w - 24);
+    const h = Math.min(app.h, area.h - 24);
+    const win = {
+      id: 'win-' + appId,
+      appId, title: app.title,
+      x: clamp(72 + offset, 8, Math.max(8, area.w - w - 8)),
+      y: clamp(36 + offset, 8, Math.max(8, area.h - h - 8)),
+      w, h, z: 0, minimized: false, maximized: false, snap: null,
+      restore: null, el: null
+    };
+    win.restore = {x:win.x, y:win.y, w:win.w, h:win.h};
+    state.windows.push(win);
+    createWindowEl(win);
+    setBounds(win, win, false);
+    if (isMobile()) snapWindow(win, 'max');
+    bringToFront(win);
+    renderTaskbar();
+    const first = win.el.querySelector('.win-body textarea, .win-body button, .win-body select') || win.el.querySelector('[data-act="close"]');
+    if (first) first.focus();
+    announce(app.title + ' opened');
+  }
+
+  function closeWin(win){
+    const finish = () => {
+      win.el.remove();
+      state.windows = state.windows.filter(item => item.id !== win.id);
+      if (state.focusId === win.id) {
+        const next = visibleWindows().slice().sort((a,b) => b.z - a.z)[0];
+        state.focusId = next ? next.id : null;
+        if (next) bringToFront(next);
+        else if (state.lastTrigger && state.lastTrigger.isConnected) state.lastTrigger.focus();
+      }
+      renderTaskbar();
+      announce(win.title + ' closed');
+    };
+    if (reduceMotion()) { finish(); return; }
+    win.el.classList.add('closing');
+    window.setTimeout(finish, 180);
+  }
+
+  function minimize(win){
+    const task = document.querySelector(`[data-task="${win.id}"]`);
+    const done = () => {
+      win.minimized = true;
+      win.el.style.display = 'none';
+      win.el.classList.remove('minimizing');
+      const next = visibleWindows().slice().sort((a,b) => b.z - a.z)[0];
+      state.focusId = next ? next.id : null;
+      if (next) bringToFront(next);
+      renderTaskbar();
+      announce(win.title + ' minimized');
+    };
+    if (reduceMotion() || !task) { done(); return; }
+    const from = win.el.getBoundingClientRect();
+    const to = task.getBoundingClientRect();
+    win.el.classList.add('minimizing');
+    win.el.style.transformOrigin = 'center center';
+    win.el.style.left = to.left + 'px';
+    win.el.style.top = to.top + 'px';
+    win.el.style.width = Math.max(48, to.width) + 'px';
+    win.el.style.height = Math.max(36, to.height) + 'px';
+    win.el.style.opacity = '0';
+    window.setTimeout(() => {
+      win.el.style.opacity = '';
+      setBounds(win, {x:from.left, y:from.top, w:from.width, h:from.height}, false);
+      done();
+    }, 260);
+  }
+
+  function unminimize(win){
+    win.minimized = false;
+    win.el.style.display = 'flex';
+    if (!reduceMotion()) {
+      win.el.classList.add('opening');
+      window.setTimeout(() => win.el.classList.remove('opening'), 320);
+    }
+    announce(win.title + ' restored');
+  }
+
+  function toggleMaximize(win){
+    hideLayouts();
+    if (win.maximized) restoreWindow(win, true);
+    else snapWindow(win, 'max');
+  }
+
+  function detectSnap(x, y){
+    if (isMobile()) return null;
+    const area = workArea();
+    const edge = 18;
+    const corner = 72;
+    const left = x <= edge, right = x >= area.w - edge, top = y <= edge, bottom = y >= area.h - edge;
+    if (top && x <= corner) return 'tl';
+    if (top && x >= area.w - corner) return 'tr';
+    if (bottom && x <= corner) return 'bl';
+    if (bottom && x >= area.w - corner) return 'br';
+    if (top) return 'max';
+    if (left) return 'left';
+    if (right) return 'right';
+    return null;
+  }
+
+  function showSnapPreview(snapId){
+    if (!snapId) { hideSnapPreview(); return; }
+    const area = workArea();
+    const rect = snapId === 'max' ? area : zoneRect({
+      left:{x:0,y:0,w:.5,h:1}, right:{x:.5,y:0,w:.5,h:1},
+      tl:{x:0,y:0,w:.5,h:.5}, tr:{x:.5,y:0,w:.5,h:.5},
+      bl:{x:0,y:.5,w:.5,h:.5}, br:{x:.5,y:.5,w:.5,h:.5}
+    }[snapId]);
+    snapPreview.hidden = false;
+    snapPreview.classList.add('show');
+    snapPreview.style.left = rect.x + 'px';
+    snapPreview.style.top = rect.y + 'px';
+    snapPreview.style.width = rect.w + 'px';
+    snapPreview.style.height = rect.h + 'px';
+    state.snap = snapId;
+  }
+  function hideSnapPreview(){
+    snapPreview.classList.remove('show');
+    snapPreview.hidden = true;
+    state.snap = null;
+  }
+
+  function startDrag(event, win){
+    if (event.button !== 0 || event.target.closest('.win-btn') || isMobile()) return;
+    event.preventDefault();
+    bringToFront(win);
+    const title = event.currentTarget;
+    title.setPointerCapture(event.pointerId);
+    const startX = event.clientX, startY = event.clientY;
+    if (win.maximized || win.snap) {
+      const ratio = win.w ? (event.clientX - win.x) / win.w : 0.5;
+      restoreWindow(win, false);
+      win.x = clamp(event.clientX - win.w * ratio, 0, workArea().w - 80);
+      win.y = clamp(event.clientY - 16, 0, workArea().h - 40);
+      setBounds(win, win, false);
+    }
+    rememberRestore(win);
+    win.el.classList.add('dragging');
+    state.drag = {type:'move', win, startX, startY, origX:win.x, origY:win.y, pointer:event.pointerId, target:title};
+  }
+
+  function startResize(event, win, dir){
+    if (event.button !== 0 || win.maximized || isMobile()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    bringToFront(win);
+    if (win.snap) { win.snap = null; win.el.classList.remove('snapped'); }
+    event.currentTarget.setPointerCapture(event.pointerId);
+    win.el.classList.add('resizing');
+    state.drag = {type:'resize', win, dir, startX:event.clientX, startY:event.clientY, orig:{x:win.x,y:win.y,w:win.w,h:win.h}, pointer:event.pointerId, target:event.currentTarget};
+  }
+
+  function onPointerMove(event){
+    const drag = state.drag;
+    if (!drag) return;
+    const win = drag.win;
+    const area = workArea();
+    if (drag.type === 'move') {
+      const x = drag.origX + (event.clientX - drag.startX);
+      const y = drag.origY + (event.clientY - drag.startY);
+      setBounds(win, {x, y, w:win.w, h:win.h}, false);
+      showSnapPreview(detectSnap(event.clientX, event.clientY));
+    } else {
+      let {x,y,w,h} = drag.orig;
+      const dx = event.clientX - drag.startX;
+      const dy = event.clientY - drag.startY;
+      if (drag.dir.includes('e')) w = drag.orig.w + dx;
+      if (drag.dir.includes('s')) h = drag.orig.h + dy;
+      if (drag.dir.includes('w')) { w = drag.orig.w - dx; x = drag.orig.x + dx; }
+      if (drag.dir.includes('n')) { h = drag.orig.h - dy; y = drag.orig.y + dy; }
+      w = clamp(w, 280, area.w);
+      h = clamp(h, 180, area.h);
+      if (drag.dir.includes('w')) x = drag.orig.x + drag.orig.w - w;
+      if (drag.dir.includes('n')) y = drag.orig.y + drag.orig.h - h;
+      x = clamp(x, -w + 80, area.w - 80);
+      y = clamp(y, 0, area.h - 40);
+      setBounds(win, {x,y,w,h}, false);
+    }
+  }
+
+  function onPointerUp(){
+    const drag = state.drag;
+    if (!drag) return;
+    drag.win.el.classList.remove('dragging', 'resizing');
+    if (drag.type === 'move' && state.snap) snapWindow(drag.win, state.snap);
+    hideSnapPreview();
+    try { drag.target.releasePointerCapture(drag.pointer); } catch(_) {}
+    state.drag = null;
+  }
+
+  function scheduleLayouts(win, button){
+    if (isMobile()) return;
+    window.clearTimeout(state.layoutTimer);
+    state.layoutTimer = window.setTimeout(() => showLayouts(win, button), 380);
+  }
+  function delayHideLayouts(){
+    window.clearTimeout(state.layoutTimer);
+    state.layoutTimer = window.setTimeout(hideLayouts, 220);
+  }
+  function showLayouts(win, button){
+    const rect = button.getBoundingClientRect();
+    snapLayouts.hidden = false;
+    snapLayouts.classList.add('open');
+    const width = snapLayouts.offsetWidth;
+    snapLayouts.style.left = clamp(rect.right - width, 8, window.innerWidth - width - 8) + 'px';
+    snapLayouts.style.top = rect.bottom + 6 + 'px';
+    state.layoutWin = win.id;
+  }
+  function hideLayouts(){
+    snapLayouts.classList.remove('open');
+    snapLayouts.hidden = true;
+    state.layoutWin = null;
+  }
+
+  snapLayouts.addEventListener('pointerenter', () => window.clearTimeout(state.layoutTimer));
+  snapLayouts.addEventListener('pointerleave', delayHideLayouts);
+  snapLayouts.addEventListener('click', event => {
+    const zoneBtn = event.target.closest('[data-zone]');
+    const win = winById(state.layoutWin);
+    if (!zoneBtn || !win) return;
+    const layout = SNAP_LAYOUTS.find(item => item.id === zoneBtn.dataset.layout);
+    applySnapRect(win, zoneRect(layout.zones[Number(zoneBtn.dataset.zone)]), layout.id + ':' + zoneBtn.dataset.zone);
+    hideLayouts();
+    focusWindow(win);
   });
- }else if(app==='clock'){
-  openWindow('Clock','<div style="text-align:center;padding:22px 8px"><div id="largeClock" style="font-size:clamp(38px,10vw,58px);font-weight:750;letter-spacing:-2px">--:--:--</div><p class="muted" id="clockDate"></p><p class="small">Time is provided by your device’s local clock.</p></div>');
-  const tick=()=>{if(!document.getElementById('largeClock'))return;const now=new Date();document.getElementById('largeClock').textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(now);document.getElementById('clockDate').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(now)};
-  tick();const timer=window.setInterval(()=>{if(!overlay.classList.contains('open')||!document.getElementById('largeClock'))window.clearInterval(timer);else tick()},1000);
- }else if(app==='settings'){
-  const current=document.body.classList.contains('light')?'light':'dark';
-  openWindow('Settings','<div class="settingrow"><div><strong>Appearance</strong><div class="small">Choose the workspace theme.</div></div><select id="themeSelect" style="background:var(--panel3);color:var(--text);border:1px solid var(--line);padding:8px;border-radius:8px"><option value="dark" '+(current==='dark'?'selected':'')+'>Dark</option><option value="light" '+(current==='light'?'selected':'')+'>Light</option></select></div><div class="settingrow"><div><strong>Data storage</strong><div class="small">Notes and preferences use this browser’s local storage.</div></div><span class="small">On-device</span></div><p class="small">This prototype does not create accounts, sync data or connect to external services.</p>');
-  document.getElementById('themeSelect').addEventListener('change',event=>applyTheme(event.target.value));
- }else if(app==='security'){
-  openWindow('Security Center — Demo','<div style="border:1px solid rgba(255,190,90,.25);background:rgba(255,190,90,.07);border-radius:11px;padding:13px;margin-bottom:13px"><strong style="color:#ffd18a">Demonstration only</strong><p class="small">This screen does not scan your device, detect threats, run antivirus checks or control your firewall.</p></div><h3 style="font-size:14px">What this prototype does</h3><p class="small">It displays an informational interface only. No security protection is provided by this browser demo.</p><h3 style="font-size:14px">Before a real security feature ships</h3><p class="small">It needs a defined technical design, appropriate permissions, independent testing and accurate documentation. We will not show fake protection results.</p>');
- }else{
-  openWindow('About Lighting OS','<h3 style="margin-top:0">A workspace prototype in development.</h3><p class="small">Lighting OS is a workspace app available as a browser preview and as a Windows desktop app. The Windows build runs on top of Windows; it does not replace Windows or boot independently.</p><h3 style="font-size:13px">V1 goals</h3><ul class="small" style="line-height:1.9;padding-left:20px"><li>Responsive layout for phones and computers</li><li>Working basic applications</li><li>Clear privacy and security boundaries</li><li>Reliable hosting and documentation</li><li>Feedback-led improvements</li></ul><p class="small">Next: test on multiple screen sizes, fix reported issues and publish a stable demo.</p>');
- }
-}
-function calcPress(key){
- const display=document.getElementById('calcDisplay');if(!display)return;
- if(key==='C'){calcCurrent='0';calcStored=null;calcOperator=null;calcFresh=false}
- else if(key==='⌫'){calcCurrent=calcCurrent.length>1?calcCurrent.slice(0,-1):'0'}
- else if(key==='±'){if(calcCurrent!=='0')calcCurrent=String(Number(calcCurrent)*-1)}
- else if(['+','−','×','÷'].includes(key)){calcStored=Number(calcCurrent);calcOperator=key;calcFresh=true}
- else if(key==='='){if(calcStored!==null&&calcOperator){const right=Number(calcCurrent);let answer;if(calcOperator==='+')answer=calcStored+right;if(calcOperator==='−')answer=calcStored-right;if(calcOperator==='×')answer=calcStored*right;if(calcOperator==='÷')answer=right===0?NaN:calcStored/right;calcCurrent=Number.isFinite(answer)?String(Number(answer.toPrecision(10))):'Error';calcStored=null;calcOperator=null;calcFresh=true}}
- else if(key==='.'){if(calcFresh){calcCurrent='0';calcFresh=false}if(!calcCurrent.includes('.'))calcCurrent+='.'}
- else if(/^\d$/.test(key)){if(calcFresh||calcCurrent==='0'||calcCurrent==='Error'){calcCurrent=key;calcFresh=false}else if(calcCurrent.length<14)calcCurrent+=key}
- display.textContent=calcCurrent
-}
-document.querySelectorAll('[data-app]').forEach(button=>button.addEventListener('click',()=>openApp(button.dataset.app)));
-document.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.navbtn').forEach(item=>item.classList.remove('active'));button.classList.add('active');document.getElementById(button.dataset.target).scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));
-</script>
+
+  function openAltTab(reverse){
+    const list = state.windows.slice().sort((a,b) => b.z - a.z);
+    if (!list.length) return;
+    state.altIndex = reverse ? list.length - 1 : Math.min(1, list.length - 1);
+    altTab.hidden = false;
+    altTab.classList.add('open');
+    renderAltTab(list);
+  }
+  function renderAltTab(list){
+    document.getElementById('altTabList').innerHTML = list.map((win, index) => `<button class="alt-tab-item${index === state.altIndex ? ' selected' : ''}" type="button" data-alt="${win.id}"><span aria-hidden="true">${appById(win.appId).icon}</span><span>${win.title}</span></button>`).join('');
+  }
+  function cycleAltTab(reverse){
+    const list = state.windows.slice().sort((a,b) => b.z - a.z);
+    if (!list.length) return;
+    state.altIndex = (state.altIndex + (reverse ? -1 : 1) + list.length) % list.length;
+    renderAltTab(list);
+  }
+  function commitAltTab(){
+    const list = state.windows.slice().sort((a,b) => b.z - a.z);
+    const win = list[state.altIndex];
+    altTab.classList.remove('open');
+    altTab.hidden = true;
+    if (win) focusWindow(win);
+  }
+
+  function showDesktop(){
+    hideFlyouts();
+    visibleWindows().forEach(win => minimize(win));
+  }
+
+  document.addEventListener('pointermove', onPointerMove);
+  document.addEventListener('pointerup', onPointerUp);
+  document.addEventListener('pointercancel', onPointerUp);
+
+  document.getElementById('startBtn').addEventListener('click', event => { event.stopPropagation(); toggleFlyout(startMenu, event.currentTarget); });
+  document.getElementById('quickBtn').addEventListener('click', event => { event.stopPropagation(); toggleFlyout(quickSettings, event.currentTarget); });
+  document.getElementById('clockBtn').addEventListener('click', () => openApp('clock'));
+  document.getElementById('showDesktop').addEventListener('click', showDesktop);
+  document.getElementById('themeTile').addEventListener('click', () => applyTheme(document.body.classList.contains('light') ? 'dark' : 'light'));
+  document.getElementById('startSearch').addEventListener('input', event => {
+    const q = event.target.value.trim().toLowerCase();
+    document.querySelectorAll('#startApps .start-app').forEach(btn => { btn.hidden = q && !btn.dataset.title.includes(q); });
+  });
+
+  document.addEventListener('click', event => {
+    const opener = event.target.closest('[data-open]');
+    if (opener) { openApp(opener.dataset.open, opener); return; }
+    const task = event.target.closest('[data-task]');
+    if (task) {
+      const win = winById(task.dataset.task);
+      if (!win) return;
+      if (win.minimized) focusWindow(win);
+      else if (state.focusId === win.id) minimize(win);
+      else focusWindow(win);
+      return;
+    }
+    if (!event.target.closest('.flyout, .taskbar, .snap-layouts, .win')) hideFlyouts();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Alt') return;
+    if (event.altKey && event.key === 'Tab') {
+      event.preventDefault();
+      if (!altTab.classList.contains('open')) openAltTab(event.shiftKey);
+      else cycleAltTab(event.shiftKey);
+      return;
+    }
+    if (altTab.classList.contains('open') && (event.key === 'Escape' || event.key === 'Enter')) {
+      event.preventDefault();
+      if (event.key === 'Enter') commitAltTab();
+      else { altTab.classList.remove('open'); altTab.hidden = true; }
+      return;
+    }
+    const snapChord = (event.ctrlKey && event.altKey) || event.metaKey;
+    if (snapChord && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) {
+      const win = focusedWin();
+      if (!win) return;
+      event.preventDefault();
+      if (event.key === 'ArrowLeft') snapWindow(win, 'left');
+      if (event.key === 'ArrowRight') snapWindow(win, 'right');
+      if (event.key === 'ArrowUp') snapWindow(win, 'max');
+      if (event.key === 'ArrowDown') {
+        if (win.maximized || win.snap) restoreWindow(win, true);
+        else minimize(win);
+      }
+      return;
+    }
+    if (event.altKey && event.key === 'F4') {
+      const win = focusedWin();
+      if (win) { event.preventDefault(); closeWin(win); }
+      return;
+    }
+    if (event.key === 'Escape') {
+      if (altTab.classList.contains('open')) { altTab.classList.remove('open'); altTab.hidden = true; return; }
+      if (startMenu.classList.contains('open') || quickSettings.classList.contains('open') || snapLayouts.classList.contains('open')) { hideFlyouts(); document.getElementById('startBtn').focus(); return; }
+      const win = focusedWin();
+      if (win) closeWin(win);
+    }
+  });
+  document.addEventListener('keyup', event => {
+    if (event.key === 'Alt' && altTab.classList.contains('open')) commitAltTab();
+  });
+
+  window.addEventListener('resize', () => {
+    const area = workArea();
+    state.windows.forEach(win => {
+      if (win.maximized) setBounds(win, area, false);
+      else if (win.snap && win.snap.includes(':')) {
+        const [layoutId, index] = win.snap.split(':');
+        const layout = SNAP_LAYOUTS.find(item => item.id === layoutId);
+        if (layout) setBounds(win, zoneRect(layout.zones[Number(index)]), false);
+      } else if (win.snap) snapWindow(win, win.snap);
+      else setBounds(win, {
+        x: clamp(win.x, 0, Math.max(0, area.w - 80)),
+        y: clamp(win.y, 0, Math.max(0, area.h - 40)),
+        w: clamp(win.w, isMobile() ? area.w : 280, area.w),
+        h: clamp(win.h, isMobile() ? area.h : 180, area.h)
+      }, false);
+      if (isMobile() && !win.minimized) snapWindow(win, 'max');
+    });
+  });
+  </script>
 </body>
 </html>

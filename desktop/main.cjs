@@ -15,7 +15,7 @@ function createMainWindow() {
     minHeight: 580,
     show: false,
     autoHideMenuBar: true,
-    backgroundColor: '#0b0e18',
+    backgroundColor: '#070b16',
     title: 'Lighting OS',
     webPreferences: {
       nodeIntegration: false,
