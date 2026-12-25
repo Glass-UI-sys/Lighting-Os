@@ -8,7 +8,7 @@ on:
       - "v*"
   pull_request:
     branches:
-      - lighting-os-v1-1
+      - main
     paths:
       - "index.html"
       - "package.json"
