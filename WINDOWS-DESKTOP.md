@@ -37,6 +37,17 @@ The NSIS installer is written to the `release` folder.
 
 The workflow builds an x64 installer and keeps the artifact for 14 days.
 
+## Automated GitHub workflow
+
+- A push to the Windows desktop branch starts the installer build.
+- Pull requests into `main` that change the desktop app or its build configuration run the installer build.
+- When a build succeeds, the installer is uploaded as a 14-day Actions artifact.
+- Pushing a version tag such as `v1.1.0` builds the installer and creates a **draft** GitHub release with the installer attached. Review the release notes and asset before publishing it.
+- Dependabot checks npm dependencies and GitHub Actions weekly and opens update pull requests.
+- The existing GitHub Pages workflow deploys the web version when changes reach `main`.
+
+Merging code and publishing a public release remain review steps; automated workflows do not bypass those approvals.
+
 ## Security and release notes
 
 - The desktop shell loads the bundled local `index.html`; it does not load the website from a remote server.
