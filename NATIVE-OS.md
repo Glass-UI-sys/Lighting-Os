@@ -1,19 +1,25 @@
 # Lighting OS — standalone PC edition
 
-Lighting OS is being developed as its own bootable and eventually installable PC operating system. It is separate from the browser demo and the Electron app that runs inside Windows.
+Lighting OS is being developed as its own bootable and eventually installable PC operating system. It is separate from the browser demo and Electron app that runs inside Windows.
+
+## Architecture and roadmap
+
+- [System architecture](ARCHITECTURE.md) — layers, technology choices, security, updates and application platform.
+- [Product roadmap](ROADMAP.md) — staged development and release acceptance gates.
+- [AI-assisted development policy](AI-DEVELOPMENT.md) — branch-based automation, review and credential safety.
 
 ## Desktop experience
 
-The native prototype is built on Debian 13 and KDE Plasma 6. It is configured to provide an original, Windows 11-inspired desktop workflow:
+The native prototype uses Debian 13 and KDE Plasma 6 to provide an original, Windows 11-inspired workflow:
 
 - Bottom panel with a centered Lighting OS launcher and pinned/running application icons.
 - System tray, network/audio controls and clock on the right.
-- Original Lighting Aurora wallpaper and Lighting OS Start icon.
-- Dark navy surfaces, blue accent colors and Inter typography.
+- Original Lighting Aurora wallpaper, launcher icon, dark navy surfaces and blue accent.
+- Inter typography.
 - Dolphin file manager, Firefox ESR browser, Discover software center, System Settings and KDE utilities.
-- SDDM graphical login theme.
+- SDDM graphical login manager.
 
-This uses the Linux kernel and KDE desktop, not the Windows kernel, Microsoft Start menu, proprietary Windows components, or Microsoft's artwork. Debian 13 provides KDE Plasma 6.3.6; see the [Debian 13 release notes](https://www.debian.org/releases/trixie/release-notes/whats-new.html).
+This uses the Linux kernel and KDE desktop, not the Windows kernel, Microsoft Start menu, proprietary Windows components, or Microsoft's artwork. Debian's official release notes list the Plasma 6 desktop for Trixie: https://www.debian.org/releases/trixie/release-notes/whats-new.html
 
 ## Build and test
 
@@ -23,7 +29,7 @@ Start by booting the ISO in a virtual machine. Verify that the desktop starts, t
 
 ## Installer status
 
-Calamares and Debian's settings package are included as an installer foundation. Lighting OS-specific branding, cautious partitioning defaults, installation testing, bootloader checks, update strategy, encryption and recovery still need engineering and testing.
+Calamares and Debian's settings package are included as an installer foundation only. Lighting OS-specific branding, cautious partitioning defaults, installation testing, bootloader checks, update strategy, encryption and recovery still need engineering and testing. Do not treat the prototype as a production installer.
 
 ## Safety and support status
 
