@@ -1,0 +1,91 @@
+name: Build Lighting OS native ISO
+
+on:
+  push:
+    branches:
+      - lighting-os-native-iso
+      - main
+    paths:
+      - "os/**"
+      - ".github/workflows/native-os-iso.yml"
+      - "NATIVE-OS.md"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "os/**"
+      - ".github/workflows/native-os-iso.yml"
+      - "NATIVE-OS.md"
+  workflow_dispatch:
+
+concurrency:
+  group: native-iso-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-native-iso:
+    runs-on: ubuntu-24.04
+    container:
+      image: debian:trixie
+      options: --privileged
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install live-build tools
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            ca-certificates \
+            debootstrap \
+            live-build \
+            xorriso \
+            squashfs-tools \
+            dosfstools \
+            mtools \
+            isolinux \
+            syslinux-common
+
+      - name: Configure Lighting OS live image
+        working-directory: os
+        run: |
+          lb config \
+            --distribution trixie \
+            --architectures amd64 \
+            --binary-images iso-hybrid \
+            --archive-areas "main contrib non-free-firmware" \
+            --firmware-binary true \
+            --firmware-chroot true \
+            --debian-installer false \
+            --image-name lighting-os-dev \
+            --iso-application "Lighting OS" \
+            --iso-publisher "Lighting OS Project"
+
+      - name: Build ISO
+        working-directory: os
+        run: lb build
+
+      - name: Verify and checksum ISO
+        working-directory: os
+        run: |
+          set -eu
+          iso="$(find . -maxdepth 1 -type f -name '*.hybrid.iso' -print -quit)"
+          test -n "$iso"
+          xorriso -indev "$iso" -report_el_torito plain
+          mkdir -p ../dist
+          cp "$iso" ../dist/LightingOS-dev-amd64.iso
+          cd ../dist
+          sha256sum LightingOS-dev-amd64.iso > SHA256SUMS
+
+      - name: Upload bootable ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighting-os-native-iso
+          path: |
+            dist/LightingOS-dev-amd64.iso
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
