@@ -40,7 +40,7 @@ plugin=org.kde.plasma.kickoff
 
 [Containments][2][Applets][4][Configuration][General]
 alphaSort=true
-icon=start-here-kde
+icon=lighting-os
 
 [Containments][2][Applets][5]
 immutability=1
