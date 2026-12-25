@@ -1,19 +1,30 @@
-# Lighting OS — native operating-system track
+# Lighting OS — native PC operating system
 
-This directory contains the first bootable-system build definition. It is separate from the existing browser demo and Electron desktop app.
+This directory defines the **standalone, bootable PC edition** of Lighting OS. It is not the Electron application that runs inside Windows. The native edition boots from a USB/virtual optical drive and is being developed toward its own installable system.
+
+## Desktop direction
+
+The first desktop uses Debian 13 "trixie" and KDE Plasma 6. The default session is styled with an original Lighting OS visual identity and a familiar Windows 11-inspired workflow:
+
+- Bottom panel with a centered Start launcher and pinned/running app icons.
+- System tray and clock on the right.
+- Original blue "Lighting Aurora" wallpaper.
+- Dark navy surfaces, blue accent color and Inter typography.
+- Dolphin file manager, Firefox ESR, Discover software center, Settings and core KDE utilities.
+
+This is an original KDE-based desktop—not Microsoft's Windows shell, Windows kernel, branding, or proprietary components. Debian 13 provides Plasma 6.3.6. [Debian release notes](https://www.debian.org/releases/trixie/release-notes/whats-new.html) describe the Plasma 6 transition.
 
 ## Base system
 
-- Debian 13 "trixie" (stable) for the Linux base.
-- KDE Plasma desktop via Debian's `task-kde-desktop` task.
-- Calamares installer packages are included as an initial installer foundation.
-- Initial target: 64-bit x86 PCs (`amd64`).
-
-KDE Plasma is being used as a customizable desktop foundation. The goal is an original Lighting OS interface with a familiar desktop layout: bottom taskbar/panel, application launcher, window controls, system tray, settings, and file manager. Lighting OS is not Windows 11, does not contain the Windows kernel, and does not use Microsoft's proprietary Windows components.
+- Debian 13 (trixie), stable.
+- amd64 (64-bit Intel/AMD PCs).
+- KDE Plasma desktop and SDDM login manager.
+- Calamares and Debian installer settings as an experimental installer foundation.
+- Debian firmware packages for broader hardware support.
 
 ## Local build
 
-Run these commands on a Debian 13 build machine with root privileges and the `live-build` package installed:
+Run on a Debian 13 build machine with root privileges and the `live-build` package installed:
 
 ```sh
 cd os
@@ -29,20 +40,20 @@ lb config \
 lb build
 ```
 
-The expected image is `lighting-os-dev-amd64.hybrid.iso`. The GitHub Actions workflow performs this build and uploads the ISO plus a SHA-256 checksum as a temporary artifact.
+The GitHub Actions workflow performs this build, verifies the ISO's boot catalogue, and uploads the ISO with a SHA-256 checksum as a temporary artifact.
 
-## Current prototype limits
+## Prototype limits and safe testing
 
-- This is a development live image, not a finished or supported operating-system release.
-- The first image uses the Debian-provided Calamares settings as an installer starting point. Lighting OS-specific installer branding and installation testing are still required.
-- The desktop currently uses the Debian KDE defaults. The Lighting OS wallpaper, Windows-like panel layout, theme, first-run experience, and system applications still need to be built and tested.
-- Hardware support varies by PC. Secure Boot, graphics drivers, Wi-Fi, suspend/resume, audio, touchpads, updates, recovery, and accessibility need testing.
-- Do not use this prototype to replace an existing operating system or install over personal data. Test it in a virtual machine first.
+- This is a development image, not a finished, supported, or production-ready operating system.
+- The desktop configuration is a first-pass Plasma layout. It must be boot-tested; some Plasma defaults may vary by display, hardware, and session.
+- The Debian Calamares settings are only an installer foundation. Lighting OS-specific installer branding, partitioning safeguards, install testing, and recovery are still required.
+- Secure Boot, graphics drivers, Wi-Fi, suspend/resume, audio, touchpads, updates, encryption, accessibility, and hardware compatibility need testing.
+- Boot the ISO in a virtual machine first. Do not install this prototype over an existing operating system or onto a drive containing personal files.
 
 ## Next engineering milestones
 
-1. Produce and boot the first ISO in a virtual machine.
-2. Create original Lighting OS artwork and Plasma panel/theme defaults.
-3. Build and validate a branded installer and safe installation flow.
-4. Test UEFI/BIOS boot, hardware compatibility, updates, and recovery.
+1. Produce the ISO and boot it in a disposable virtual machine.
+2. Refine the native desktop layout and first-run experience.
+3. Brand and test the installer, with careful disk-selection safeguards.
+4. Test UEFI/BIOS boot, hardware support, upgrades, and recovery.
 5. Publish a signed, versioned release only after repeatable testing.
