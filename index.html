@@ -4,27 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101323">
-  <meta name="description" content="Lighting OS — a responsive browser-based workspace prototype.">
-  <title>Lighting OS — V1 Preview</title>
+  <meta name="description" content="Lighting OS — a responsive workspace available on the web and Windows desktop.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Lighting OS</title>
   <style>
-    :root{color-scheme:dark;--bg:#0b0e18;--panel:#131827;--panel2:#192137;--panel3:#202a43;--text:#f3f5ff;--muted:#9ba6c2;--line:rgba(177,192,231,.13);--accent:#9c8cff;--mint:#6ce5d3;--good:#75d6a1;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    :root{color-scheme:dark;--bg:#0b0e18;--panel:#131827;--panel2:#192137;--panel3:#202a43;--text:#f3f5ff;--muted:#9ba6c2;--line:rgba(177,192,231,.13);--accent:#9c8cff;--mint:#6ce5d3;--good:#75d6a1;--surface:rgba(19,24,39,.88);--surface-soft:rgba(19,24,39,.7);--window:#151b2c;--field:#0d1220;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,rgba(112,96,220,.17),transparent 36%),var(--bg);color:var(--text)}
     button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
     .topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--line);background:rgba(11,14,24,.82);backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
     .brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.3px}.mark{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;color:#101323;background:linear-gradient(135deg,var(--mint),var(--accent));font-weight:900}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:2px}
     .topright{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px}.pill{padding:7px 10px;border:1px solid rgba(108,229,211,.25);border-radius:999px;color:var(--mint);background:rgba(108,229,211,.07);font-size:10px;font-weight:800;letter-spacing:.6px}
     .layout{width:min(1220px,100%);margin:0 auto;padding:28px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px}.sidebar{height:fit-content;position:sticky;top:92px;border:1px solid var(--line);background:rgba(19,24,39,.84);border-radius:18px;padding:14px}
-    .side-label{color:#74809f;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;padding:10px}.navbtn{width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:var(--muted);border-radius:10px;padding:11px 12px;text-align:left;margin:2px 0}.navbtn:hover,.navbtn.active{background:var(--panel3);color:var(--text)}.navbtn .ico{width:20px;text-align:center}
+    .side-label{color:#74809f;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;padding:10px}.navbtn{min-height:44px;width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:var(--muted);border-radius:10px;padding:11px 12px;text-align:left;margin:2px 0}.sectionhead{scroll-margin-top:84px}.navbtn:hover,.navbtn.active{background:var(--panel3);color:var(--text)}.navbtn .ico{width:20px;text-align:center}
     .sidenote{margin:20px 4px 4px;padding:12px;border-radius:12px;background:rgba(156,140,255,.08);border:1px solid rgba(156,140,255,.15);color:var(--muted);font-size:10px;line-height:1.55}
-    main{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:7px 0 22px}.eyebrow{color:var(--mint);font-size:10px;text-transform:uppercase;letter-spacing:1.7px;font-weight:800}h1{margin:8px 0;font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;line-height:1.1}.sub{color:var(--muted);margin:0;line-height:1.6;max-width:610px;font-size:13px}.datecard{text-align:right;color:var(--muted);font-size:11px;white-space:nowrap}.datecard strong{display:block;color:var(--text);font-size:23px;margin-bottom:4px}
+    main{min-width:0;scroll-margin-top:84px}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:7px 0 22px}.eyebrow{color:var(--mint);font-size:10px;text-transform:uppercase;letter-spacing:1.7px;font-weight:800}h1{margin:8px 0;font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;line-height:1.1}.sub{color:var(--muted);margin:0;line-height:1.6;max-width:610px;font-size:13px}.datecard{text-align:right;color:var(--muted);font-size:11px;white-space:nowrap}.datecard strong{display:block;color:var(--text);font-size:23px;margin-bottom:4px}
     .hero{position:relative;overflow:hidden;border:1px solid rgba(156,140,255,.23);border-radius:20px;padding:24px;background:linear-gradient(112deg,rgba(91,78,174,.28),rgba(29,43,69,.76) 58%,rgba(22,87,92,.25));box-shadow:0 24px 70px rgba(0,0,0,.28)}.hero:after{content:"✳";position:absolute;right:30px;top:-50px;font-size:180px;color:rgba(255,255,255,.045);pointer-events:none}.hero h2{margin:0 0 8px;font-size:19px}.hero p{color:#c3cce4;margin:0;font-size:12px;line-height:1.6;max-width:580px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;position:relative;z-index:1}
     .primary,.secondary{border-radius:10px;padding:10px 14px;border:1px solid transparent;font-weight:750;font-size:11px}.primary{background:var(--accent);color:#141127}.secondary{background:rgba(12,16,30,.35);color:var(--text);border-color:var(--line)}.primary:hover,.secondary:hover{filter:brightness(1.1)}
-    .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:25px 0 12px;gap:12px}.sectionhead h2{margin:0;font-size:15px}.sectionhead span{color:var(--muted);font-size:10px}.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.app{min-height:132px;text-align:left;color:var(--text);border:1px solid var(--line);background:rgba(19,24,39,.88);border-radius:16px;padding:15px;transition:transform .16s,border-color .16s}.app:hover{transform:translateY(-3px);border-color:rgba(156,140,255,.5);background:var(--panel2)}.appicon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,rgba(156,140,255,.22),rgba(108,229,211,.13));font-size:18px;margin-bottom:13px}.app strong{display:block;font-size:12px;margin-bottom:5px}.app p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}
-    .bottom{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:12px}.infocard{border:1px solid var(--line);background:rgba(19,24,39,.7);border-radius:16px;padding:16px}.infocard h3{margin:0 0 10px;font-size:12px}.inforow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.inforow strong{color:var(--text)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:7px}.small{color:var(--muted);font-size:10px;line-height:1.6}
+    .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:25px 0 12px;gap:12px}.sectionhead h2{margin:0;font-size:15px}.sectionhead span{color:var(--muted);font-size:10px}.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.app{min-height:132px;text-align:left;color:var(--text);border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:15px;transition:transform .16s,border-color .16s}.app:hover{transform:translateY(-3px);border-color:rgba(156,140,255,.5);background:var(--panel2)}.appicon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,rgba(156,140,255,.22),rgba(108,229,211,.13));font-size:18px;margin-bottom:13px}.app strong{display:block;font-size:12px;margin-bottom:5px}.app p{margin:0;color:var(--muted);font-size:10px;line-height:1.5}
+    .bottom{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:12px}.infocard{border:1px solid var(--line);background:var(--surface-soft);border-radius:16px;padding:16px}.infocard h3{margin:0 0 10px;font-size:12px}.inforow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.inforow strong{color:var(--text)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:7px}.small{color:var(--muted);font-size:10px;line-height:1.6}
     footer{color:#75809d;font-size:9px;text-align:center;padding:22px 12px 30px}
-    .overlay{position:fixed;inset:0;z-index:20;background:rgba(4,6,14,.74);backdrop-filter:blur(8px);display:none;place-items:center;padding:16px}.overlay.open{display:grid}.window{width:min(540px,100%);max-height:90vh;overflow:auto;border:1px solid rgba(190,196,232,.2);border-radius:18px;background:#151b2c;box-shadow:0 30px 100px rgba(0,0,0,.55)}.windowhead{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#151b2c}.windowhead strong{font-size:13px}.close{border:1px solid var(--line);color:var(--muted);background:transparent;border-radius:8px;width:30px;height:30px;font-size:17px}.windowbody{padding:17px}.notearea{width:100%;min-height:175px;resize:vertical;color:var(--text);background:#0d1220;border:1px solid var(--line);border-radius:10px;padding:12px;line-height:1.5}.calcdisplay{width:100%;background:#0d1220;border:1px solid var(--line);border-radius:11px;padding:16px;font-size:26px;text-align:right;color:var(--text);margin-bottom:11px;overflow:hidden}.calcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.calcgrid button{padding:13px 7px;border-radius:9px;border:1px solid var(--line);background:var(--panel3);color:var(--text)}.calcgrid .op{color:var(--mint)}
+    .overlay{position:fixed;inset:0;z-index:20;background:rgba(4,6,14,.74);backdrop-filter:blur(8px);display:none;place-items:center;padding:16px}.overlay.open{display:grid}.window{width:min(540px,100%);max-height:90vh;overflow:auto;border:1px solid rgba(190,196,232,.2);border-radius:18px;background:var(--window);box-shadow:0 30px 100px rgba(0,0,0,.55)}.windowhead{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--window)}.windowhead strong{font-size:13px}.close{border:1px solid var(--line);color:var(--muted);background:transparent;border-radius:8px;width:30px;height:30px;font-size:17px}.windowbody{padding:17px}.notearea{width:100%;min-height:175px;resize:vertical;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px;line-height:1.5}.calcdisplay{width:100%;background:var(--field);border:1px solid var(--line);border-radius:11px;padding:16px;font-size:26px;text-align:right;color:var(--text);margin-bottom:11px;overflow:hidden}.calcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.calcgrid button{padding:13px 7px;border-radius:9px;border:1px solid var(--line);background:var(--panel3);color:var(--text)}.calcgrid .op{color:var(--mint)}
     .settingrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
-    .light{--bg:#edf0fa;--panel:#fff;--panel2:#f7f8ff;--panel3:#e7eafa;--text:#192039;--muted:#5f6985;--line:rgba(38,51,88,.15);color-scheme:light;background:radial-gradient(ellipse at 85% 0%,rgba(112,96,220,.12),transparent 36%),var(--bg)}.light .topbar{background:rgba(245,247,255,.88)}.light .hero p{color:#e2e7fa}.light .window,.light .windowhead{background:#fff}.light .notearea,.light .calcdisplay{background:#f7f8fc;color:#192039}.light .calcgrid button{background:#eef0f8;color:#192039}
+    .light{--bg:#edf0fa;--panel:#fff;--panel2:#f7f8ff;--panel3:#e7eafa;--text:#192039;--muted:#5f6985;--line:rgba(38,51,88,.15);--surface:#fff;--surface-soft:#fff;--window:#fff;--field:#f7f8fc;color-scheme:light;background:radial-gradient(ellipse at 85% 0%,rgba(112,96,220,.12),transparent 36%),var(--bg)}.light .topbar{background:rgba(245,247,255,.88)}.light .hero p{color:#e2e7fa}.light .window,.light .windowhead{background:#fff}.light .notearea,.light .calcdisplay{background:#f7f8fc;color:#192039}.light .calcgrid button{background:#eef0f8;color:#192039}
     @media(max-width:850px){.layout{grid-template-columns:1fr;padding:18px}.sidebar{position:static;display:flex;gap:4px;overflow-x:auto;padding:8px}.side-label,.sidenote{display:none}.navbtn{width:auto;white-space:nowrap;padding:9px 11px}.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:560px){.topbar{height:58px;padding:0 14px}.topright{gap:8px;font-size:10px}.pill{font-size:9px;padding:6px 8px}.layout{padding:13px;gap:16px}.welcome{align-items:flex-start}.datecard{display:none}.hero{padding:19px}.hero:after{right:0;font-size:120px}.apps{gap:8px}.app{min-height:122px;padding:12px}.bottom{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
@@ -32,8 +33,8 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><div class="mark" aria-hidden="true">L</div><div>LIGHTING OS<small>V1 · BROWSER PREVIEW</small></div></div>
-  <div class="topright"><span id="topClock">--:--</span><span class="pill">DEMO ENVIRONMENT</span></div>
+  <div class="brand"><div class="mark" aria-hidden="true">L</div><div>LIGHTING OS<small>V1 · WEB & WINDOWS DESKTOP</small></div></div>
+  <div class="topright"><span id="topClock">--:--</span><span class="pill">PREVIEW BUILD</span></div>
 </header>
 <div class="layout">
   <nav class="sidebar" aria-label="Main navigation">
@@ -62,7 +63,7 @@
     </section>
   </main>
 </div>
-<footer>Lighting OS V1 Preview · A project in development · Not a real installed operating system</footer>
+<footer>Lighting OS V1.1 · Web and Windows desktop app · Runs on Windows; does not replace Windows</footer>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="windowTitle">
   <section class="window"><div class="windowhead"><strong id="windowTitle">Application</strong><button class="close" id="closeWindow" aria-label="Close application">×</button></div><div class="windowbody" id="windowBody"></div></section>
 </div>
@@ -70,27 +71,45 @@
 'use strict';
 const overlay=document.getElementById('overlay'),windowTitle=document.getElementById('windowTitle'),windowBody=document.getElementById('windowBody');
 const notesKey='lighting-os-v1-notes',themeKey='lighting-os-v1-theme';
-let calcCurrent='0',calcStored=null,calcOperator=null,calcFresh=false;
+let calcCurrent='0',calcStored=null,calcOperator=null,calcFresh=false,lastTrigger=null;
 function updateTime(){const now=new Date();document.getElementById('topClock').textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit'}).format(now);document.getElementById('dateDay').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long'}).format(now);document.getElementById('dateFull').textContent=new Intl.DateTimeFormat(undefined,{month:'long',day:'numeric',year:'numeric'}).format(now)}
 updateTime();window.setInterval(updateTime,15000);
 function applyTheme(theme){document.body.classList.toggle('light',theme==='light');try{localStorage.setItem(themeKey,theme)}catch(_){/* Browser storage may be disabled. */}}
 try{applyTheme(localStorage.getItem(themeKey)||'dark')}catch(_){applyTheme('dark')}
 function openWindow(title,html){windowTitle.textContent=title;windowBody.innerHTML=html;overlay.classList.add('open');document.getElementById('closeWindow').focus()}
-function closeWindow(){overlay.classList.remove('open');windowBody.innerHTML=''}
+function closeWindow(){overlay.classList.remove('open');windowBody.innerHTML='';if(lastTrigger&&lastTrigger.isConnected)lastTrigger.focus();lastTrigger=null}
 document.getElementById('closeWindow').addEventListener('click',closeWindow);
 overlay.addEventListener('click',event=>{if(event.target===overlay)closeWindow()});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&overlay.classList.contains('open'))closeWindow()});
+document.addEventListener('keydown',event=>{
+ if(!overlay.classList.contains('open'))return;
+ if(event.key==='Escape'){closeWindow();return}
+ if(event.key!=='Tab')return;
+ const items=Array.from(overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),a[href]')).filter(item=>item.offsetWidth||item.offsetHeight||item===document.activeElement);
+ if(!items.length){event.preventDefault();return}
+ const first=items[0],last=items[items.length-1];
+ if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+ else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+});
 function openApp(app){
+ lastTrigger=document.activeElement;
  if(app==='apps'){document.getElementById('apps').scrollIntoView({behavior:'smooth'});return}
  if(app==='notes'){
   let saved='';try{saved=localStorage.getItem(notesKey)||''}catch(_){}
-  openWindow('Notes','<p class="small">Your note is saved only in this browser on this device. Do not use this demo for passwords or sensitive information.</p><textarea class="notearea" id="noteInput" placeholder="Write an idea, reminder or feature request…"></textarea><div class="actions"><button class="primary" id="saveNote">Save note</button><span class="small" id="noteStatus" role="status"></span></div>');
+  openWindow('Notes','<p class="small">Your note is saved only in this browser on this device. Do not use this demo for passwords or sensitive information.</p><textarea class="notearea" id="noteInput" maxlength="5000" aria-label="Your note" placeholder="Write an idea, reminder or feature request…"></textarea><div class="actions"><button class="primary" id="saveNote">Save note</button><button class="secondary" id="clearNote" type="button">Clear</button><span class="small" id="noteStatus" role="status" aria-live="polite"></span></div>');
   const input=document.getElementById('noteInput');input.value=saved;
   document.getElementById('saveNote').addEventListener('click',()=>{try{localStorage.setItem(notesKey,input.value);document.getElementById('noteStatus').textContent='Saved in this browser.'}catch(_){document.getElementById('noteStatus').textContent='Storage unavailable. Copy your note before closing.'}});
+  document.getElementById('clearNote').addEventListener('click',()=>{input.value='';try{localStorage.removeItem(notesKey);document.getElementById('noteStatus').textContent='Note cleared.'}catch(_){document.getElementById('noteStatus').textContent='Storage unavailable. Clear your note manually.'}input.focus()});
  }else if(app==='calculator'){
   calcCurrent='0';calcStored=null;calcOperator=null;calcFresh=false;
   openWindow('Calculator','<div class="calcdisplay" id="calcDisplay" aria-live="polite">0</div><div class="calcgrid">'+['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','C','+','±','⌫','='].map(key=>'<button class="'+(['÷','×','−','+','='].includes(key)?'op':'')+'" data-calc="'+key+'">'+key+'</button>').join('')+'</div>');
   windowBody.querySelectorAll('[data-calc]').forEach(button=>button.addEventListener('click',()=>calcPress(button.dataset.calc)));
+  windowBody.addEventListener('keydown',event=>{
+   const keyMap={'*':'×','/':'÷','-':'−','+':'+','Enter':'=','Backspace':'⌫'};
+   const key=keyMap[event.key]||event.key;
+   if(/^[0-9.]$/.test(key)||['+','−','×','÷','=','⌫'].includes(key)||event.key.toLowerCase()==='c'){
+    event.preventDefault();calcPress(event.key.toLowerCase()==='c'?'C':key);
+   }
+  });
  }else if(app==='clock'){
   openWindow('Clock','<div style="text-align:center;padding:22px 8px"><div id="largeClock" style="font-size:clamp(38px,10vw,58px);font-weight:750;letter-spacing:-2px">--:--:--</div><p class="muted" id="clockDate"></p><p class="small">Time is provided by your device’s local clock.</p></div>');
   const tick=()=>{if(!document.getElementById('largeClock'))return;const now=new Date();document.getElementById('largeClock').textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(now);document.getElementById('clockDate').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(now)};
@@ -102,7 +121,7 @@ function openApp(app){
  }else if(app==='security'){
   openWindow('Security Center — Demo','<div style="border:1px solid rgba(255,190,90,.25);background:rgba(255,190,90,.07);border-radius:11px;padding:13px;margin-bottom:13px"><strong style="color:#ffd18a">Demonstration only</strong><p class="small">This screen does not scan your device, detect threats, run antivirus checks or control your firewall.</p></div><h3 style="font-size:14px">What this prototype does</h3><p class="small">It displays an informational interface only. No security protection is provided by this browser demo.</p><h3 style="font-size:14px">Before a real security feature ships</h3><p class="small">It needs a defined technical design, appropriate permissions, independent testing and accurate documentation. We will not show fake protection results.</p>');
  }else{
-  openWindow('About Lighting OS','<h3 style="margin-top:0">A workspace prototype in development.</h3><p class="small">Lighting OS V1 is a browser-based interface experiment. It is not a bootable operating system and does not replace Windows, macOS, Linux, Android or iOS.</p><h3 style="font-size:13px">V1 goals</h3><ul class="small" style="line-height:1.9;padding-left:20px"><li>Responsive layout for phones and computers</li><li>Working basic applications</li><li>Clear privacy and security boundaries</li><li>Reliable hosting and documentation</li><li>Feedback-led improvements</li></ul><p class="small">Next: test on multiple screen sizes, fix reported issues and publish a stable demo.</p>');
+  openWindow('About Lighting OS','<h3 style="margin-top:0">A workspace prototype in development.</h3><p class="small">Lighting OS is a workspace app available as a browser preview and as a Windows desktop app. The Windows build runs on top of Windows; it does not replace Windows or boot independently.</p><h3 style="font-size:13px">V1 goals</h3><ul class="small" style="line-height:1.9;padding-left:20px"><li>Responsive layout for phones and computers</li><li>Working basic applications</li><li>Clear privacy and security boundaries</li><li>Reliable hosting and documentation</li><li>Feedback-led improvements</li></ul><p class="small">Next: test on multiple screen sizes, fix reported issues and publish a stable demo.</p>');
  }
 }
 function calcPress(key){
@@ -117,7 +136,7 @@ function calcPress(key){
  display.textContent=calcCurrent
 }
 document.querySelectorAll('[data-app]').forEach(button=>button.addEventListener('click',()=>openApp(button.dataset.app)));
-document.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.navbtn').forEach(item=>item.classList.remove('active'));button.classList.add('active');document.getElementById(button.dataset.target).scrollIntoView({behavior:'smooth'})}));
+document.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.navbtn').forEach(item=>item.classList.remove('active'));button.classList.add('active');document.getElementById(button.dataset.target).scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));
 </script>
 </body>
 </html>

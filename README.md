@@ -1,6 +1,6 @@
-# Lighting OS — V1 Browser Preview
+# Lighting OS — Web and Windows Desktop
 
-Lighting OS V1 is a small, dependency-free, browser-based workspace prototype. It is **not** a bootable operating system and does not replace or control the device's operating system.
+Lighting OS is a responsive workspace available as a browser preview and as a Windows desktop app. The Windows build runs on top of Windows; it is **not** a bootable operating system and does not replace or control Windows or its system components.
 
 ## Included features
 
@@ -20,14 +20,18 @@ Lighting OS V1 is a small, dependency-free, browser-based workspace prototype. I
 
 No build step or package installation is required.
 
-## Publish with GitHub Pages
+## Publish with GitHub Pages (GitHub Actions)
+
+This repository includes `.github/workflows/jekyll-gh-pages.yml`, which builds the site and deploys it to GitHub Pages after a push to `main`. It can also be started manually from the Actions tab.
 
 1. Open the repository on GitHub.
 2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the `main` branch and the `/ (root)` folder, then save.
-5. Wait for the Pages deployment to complete. GitHub will show the published URL in the Pages section.
-6. Open that exact URL on your phone. If it fails, check the Pages deployment status and repository visibility before changing code.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. Push a change to `main`, or manually run **Deploy Jekyll with GitHub Pages dependencies preinstalled** from the Actions tab.
+5. Open the deployment workflow and confirm that both the build and deploy jobs succeed.
+6. The deployed site URL is shown in the Pages settings and in the deployment job.
+
+The separate `jekyll-docker.yml` workflow performs a build check on pushes and pull requests; it does not deploy the website.
 
 ## Privacy and safety notes
 
@@ -35,6 +39,40 @@ No build step or package installation is required.
 - Do not use the Notes demo to store passwords or sensitive information.
 - The Security Center is informational only. It does not scan devices, detect malware, activate a firewall or provide protection.
 - This prototype has no account system, cloud sync, telemetry or authentication.
+
+## Windows desktop app
+
+The repository includes an Electron wrapper that opens the same Lighting OS interface in a Windows desktop window.
+
+Requirements: Windows 10 or later and Node.js 24.
+
+Run locally:
+
+```powershell
+npm install
+npm start
+```
+
+Build an x64 Windows installer:
+
+```powershell
+npm run dist:win
+```
+
+The installer is generated in `release/`. For details, see [WINDOWS-DESKTOP.md](WINDOWS-DESKTOP.md).
+
+The GitHub Actions workflow **Build Lighting OS for Windows** also creates a downloadable installer artifact for the Windows desktop branch and its pull request. The CI installer is currently unsigned, so a public release still needs code signing and testing on Windows devices.
+
+## Manual V1 QA checklist
+
+- Open the home page on a desktop browser and a narrow phone viewport.
+- Open Notes, save a harmless test note, close and reopen Notes, and confirm it remains in the same browser.
+- Clear the test note and confirm it is removed.
+- Test Calculator buttons and keyboard input (for example, 25 × 4 = 100).
+- Confirm the Clock follows the device's local time.
+- Switch between dark and light themes and check that cards and app windows remain readable.
+- Use Tab and Shift+Tab to move through app windows; press Escape to close them and confirm focus returns to the button that opened them.
+- Confirm the Security Center clearly says that no device scan or protection is performed.
 
 ## Next development goals
 
