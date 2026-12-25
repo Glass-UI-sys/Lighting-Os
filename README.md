@@ -74,10 +74,16 @@ The GitHub Actions workflow **Build Lighting OS for Windows** also creates a dow
 - Use Tab and Shift+Tab to move through app windows; press Escape to close them and confirm focus returns to the button that opened them.
 - Confirm the Security Center clearly says that no device scan or protection is performed.
 
+## Native PC operating system (experimental)
+
+A separate native edition is now being developed to boot directly on compatible 64-bit PCs, rather than run as an app inside Windows. It uses Debian 13 and KDE Plasma 6 with an original Lighting OS look: a centered launcher and app taskbar, system tray and clock, custom blue wallpaper, and Inter typography.
+
+This is an experimental prototype, not a Windows 11 replacement or a production-ready operating system. Start with a virtual machine; do not install it over an existing operating system or onto a drive containing personal files. See [NATIVE-OS.md](NATIVE-OS.md) and [os/README.md](os/README.md) for details.
+
 ## Next development goals
 
-1. Test on common mobile and desktop browsers.
-2. Add accessibility and keyboard-navigation checks.
-3. Record feedback and fix the most important bugs.
-4. Decide on the product's real user problem before adding more features.
+1. Test the native ISO in a virtual machine.
+2. Refine the original desktop interface and first-run experience.
+3. Validate installer, hardware support, updates and recovery.
+4. Test the existing web and Windows desktop editions on common devices.
 5. Design and independently test any security-sensitive capability before making claims about it.

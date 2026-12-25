@@ -1,0 +1,23 @@
+# Lighting OS native PC edition: Debian 13 + KDE Plasma 6.
+# A full desktop with a familiar Windows-style workflow, but original Lighting OS branding.
+task-kde-desktop
+plasma-discover
+plasma-nm
+plasma-pa
+plasma-systemmonitor
+sddm
+sddm-theme-breeze
+calamares
+calamares-settings-debian
+firefox-esr
+dolphin
+konsole
+kate
+kcalc
+ark
+firmware-linux
+network-manager
+sudo
+fonts-inter
+fonts-noto
+fonts-noto-color-emoji
