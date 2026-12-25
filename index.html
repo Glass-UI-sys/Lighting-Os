@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0b1020">
   <meta name="description" content="Lighting OS — a responsive workspace available on the web and Windows desktop.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236ce5d3'/><text x='16' y='22' text-anchor='middle' font-size='18' font-family='Segoe UI,sans-serif' font-weight='700' fill='%23101323'>L</text></svg>">
   <title>Lighting OS</title>
   <style>
     :root{
@@ -18,10 +19,10 @@
       --mint:#6ce5d3;
       --good:#75d6a1;
       --danger:#ff7b8a;
-      --mica:rgba(18,24,42,.72);
-      --mica-strong:rgba(16,21,38,.88);
-      --window:rgba(22,28,48,.86);
-      --window-inactive:rgba(18,23,40,.78);
+      --mica:rgba(22,28,48,.78);
+      --mica-strong:rgba(18,24,42,.9);
+      --window:rgba(22,28,48,.97);
+      --window-inactive:rgba(18,24,42,.94);
       --field:#0d1324;
       --shadow:0 18px 50px rgba(0,0,0,.42),0 2px 8px rgba(0,0,0,.28);
       --shadow-active:0 28px 80px rgba(0,0,0,.55),0 8px 24px rgba(0,0,0,.32);
@@ -41,14 +42,14 @@
     .desktop{
       position:relative;height:100%;isolation:isolate;
       background:
-        radial-gradient(1200px 700px at 12% -10%,rgba(110,92,230,.38),transparent 55%),
-        radial-gradient(900px 620px at 92% 8%,rgba(46,196,182,.22),transparent 50%),
-        radial-gradient(800px 500px at 70% 110%,rgba(88,120,255,.18),transparent 55%),
-        linear-gradient(180deg,#0b1224 0%,#070b16 100%);
+        radial-gradient(1100px 720px at 8% -8%,rgba(126,108,255,.55),transparent 58%),
+        radial-gradient(900px 640px at 96% 4%,rgba(46,196,182,.34),transparent 52%),
+        radial-gradient(820px 560px at 62% 108%,rgba(88,120,255,.28),transparent 58%),
+        linear-gradient(165deg,#152044 0%,#0b1228 46%,#070b16 100%);
     }
     .wallpaper-glow{position:absolute;inset:0;pointer-events:none;background:
-      radial-gradient(circle at 30% 40%,rgba(255,255,255,.04),transparent 28%),
-      radial-gradient(circle at 78% 62%,rgba(108,229,211,.06),transparent 24%)}
+      radial-gradient(circle at 28% 36%,rgba(255,255,255,.08),transparent 26%),
+      radial-gradient(circle at 78% 62%,rgba(108,229,211,.12),transparent 24%)}
     .desk-icons{
       position:absolute;top:18px;left:16px;display:flex;flex-direction:column;gap:6px;z-index:1;
       max-height:calc(100% - var(--taskbar-h) - 28px);overflow:auto;padding:4px
@@ -89,9 +90,10 @@
     .titlebar strong{flex:1;font-size:12px;font-weight:600;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .win-controls{display:flex;align-items:stretch;height:100%}
     .win-btn{
-      width:42px;border:0;background:transparent;color:var(--muted);font-size:12px;display:grid;place-items:center
+      width:46px;border:0;background:transparent;color:var(--muted);font-size:12px;display:grid;place-items:center;
+      transition:background .12s ease,color .12s ease
     }
-    .win-btn:hover{background:rgba(255,255,255,.08);color:var(--text)}
+    .win-btn:hover{background:rgba(255,255,255,.1);color:var(--text)}
     .win-btn.close:hover{background:#c42b1c;color:#fff}
     .win-body{flex:1;min-height:0;overflow:auto;padding:16px 16px 18px}
     .resize{position:absolute;z-index:3}
@@ -114,7 +116,7 @@
     }
     .snap-preview.show{opacity:1;transform:none}
     .snap-layouts{
-      position:absolute;z-index:30;width:min(292px,calc(100vw - 16px));padding:10px;
+      position:absolute;z-index:30;width:min(320px,calc(100vw - 16px));padding:12px;
       border-radius:12px;border:1px solid var(--line);background:var(--mica-strong);
       backdrop-filter:blur(28px) saturate(1.3);box-shadow:var(--shadow-active);
       display:none
@@ -123,17 +125,18 @@
     .snap-layouts h2{margin:0 4px 8px;font-size:11px;color:var(--muted);font-weight:650;letter-spacing:.4px}
     .layout-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
     .layout-card{
-      border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:8px;padding:6px;display:grid;gap:3px;min-height:58px
+      border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:8px;padding:7px;display:grid;gap:3px;min-height:68px
     }
     .layout-card:hover,.layout-card:focus-visible{border-color:rgba(142,162,255,.7);background:rgba(142,162,255,.1)}
-    .layout-card .zones{display:grid;gap:3px;height:42px}
-    .layout-card .zone{border:0;border-radius:3px;background:rgba(168,179,209,.28);padding:0}
+    .layout-card .zones{display:grid;gap:4px;height:50px}
+    .layout-card .zone{border:0;border-radius:4px;background:rgba(168,179,209,.34);padding:0;min-height:18px}
     .layout-card .zone:hover,.layout-card .zone:focus-visible{background:var(--accent)}
     .taskbar{
       position:absolute;left:0;right:0;bottom:0;height:var(--taskbar-h);z-index:40;
       display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 10px;
-      background:rgba(12,16,30,.72);backdrop-filter:blur(28px) saturate(1.35);
-      border-top:1px solid rgba(214,224,255,.12)
+      background:rgba(12,16,30,.78);backdrop-filter:blur(32px) saturate(1.4);
+      border-top:1px solid rgba(214,224,255,.14);
+      box-shadow:0 -10px 30px rgba(0,0,0,.18)
     }
     .task-left,.task-right{display:flex;align-items:center;gap:6px}
     .task-right{justify-content:flex-end}
@@ -160,8 +163,8 @@
     .tray-btn:hover,.tray-btn[aria-expanded="true"]{background:rgba(255,255,255,.08)}
     .clock-btn{flex-direction:column;align-items:flex-end;line-height:1.15;min-width:74px;font-size:11px}
     .clock-btn small{color:var(--muted);font-size:10px}
-    .show-desk{width:8px;height:36px;border:0;border-left:1px solid var(--line);background:transparent;margin-left:4px}
-    .show-desk:hover{background:rgba(255,255,255,.08)}
+    .show-desk{width:10px;height:40px;border:0;border-left:1px solid var(--line);background:transparent;margin-left:4px;border-radius:0 6px 6px 0}
+    .show-desk:hover,.show-desk:focus-visible{background:rgba(142,162,255,.28)}
     .flyout{
       position:absolute;z-index:50;display:none;border:1px solid var(--line);background:var(--mica-strong);
       backdrop-filter:blur(32px) saturate(1.35);box-shadow:var(--shadow-active);color:var(--text)
@@ -241,18 +244,22 @@
     .banner strong{color:#ffd18a}
     .light{
       color-scheme:light;--bg:#d9e3f5;--text:#1a2238;--muted:#5b6784;--line:rgba(38,51,88,.14);
-      --mica:rgba(246,248,255,.7);--mica-strong:rgba(248,250,255,.86);--window:rgba(255,255,255,.82);
-      --window-inactive:rgba(244,247,255,.74);--field:#f4f6fc;--shadow:0 16px 40px rgba(40,55,90,.16);
+      --mica:rgba(246,248,255,.7);--mica-strong:rgba(248,250,255,.86);      --window:rgba(255,255,255,.96);
+      --window-inactive:rgba(244,247,255,.92);--field:#f4f6fc;--shadow:0 16px 40px rgba(40,55,90,.16);
       --shadow-active:0 24px 60px rgba(40,55,90,.22)
     }
     .light .desktop{
       background:
-        radial-gradient(1200px 700px at 12% -10%,rgba(126,146,255,.35),transparent 55%),
-        radial-gradient(900px 620px at 92% 8%,rgba(80,196,186,.22),transparent 50%),
-        linear-gradient(180deg,#e8eefc 0%,#d5def2 100%)
+        radial-gradient(1100px 720px at 8% -8%,rgba(126,146,255,.48),transparent 58%),
+        radial-gradient(900px 640px at 96% 4%,rgba(80,196,186,.32),transparent 52%),
+        linear-gradient(165deg,#eef3ff 0%,#dce6f8 50%,#d3def2 100%)
     }
     .light .taskbar,.light .flyout,.light .snap-layouts,.light .alt-tab-panel{background:rgba(248,250,255,.78)}
     .light .win-btn:hover,.light .task-btn:hover,.light .tray-btn:hover,.light .desk-icon:hover,.light .start-app:hover{background:rgba(20,30,60,.06)}
+    .light .desk-icon{color:#1a2238}
+    .light .desk-icon span{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+    .light .desk-icon .glyph{background:rgba(255,255,255,.78);border-color:rgba(38,51,88,.14);box-shadow:0 8px 18px rgba(40,55,90,.12)}
+    .light .win{border-color:rgba(38,51,88,.14)}
     .light .notearea,.light .calcdisplay,.light .start-search{background:#f4f6fc;color:#1a2238}
     .light .calcgrid button{background:#eef1f8;color:#1a2238}
     .light .primary{color:#12162a}
@@ -771,10 +778,10 @@
     }[snapId]);
     snapPreview.hidden = false;
     snapPreview.classList.add('show');
-    snapPreview.style.left = rect.x + 8 + 'px';
-    snapPreview.style.top = rect.y + 8 + 'px';
-    snapPreview.style.width = rect.w - 16 + 'px';
-    snapPreview.style.height = rect.h - 16 + 'px';
+    snapPreview.style.left = rect.x + 'px';
+    snapPreview.style.top = rect.y + 'px';
+    snapPreview.style.width = rect.w + 'px';
+    snapPreview.style.height = rect.h + 'px';
     state.snap = snapId;
   }
   function hideSnapPreview(){
